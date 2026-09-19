@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { Mail, MapPin, Check, Send, Linkedin, Github, Instagram } from "lucide-react";
+import { Mail, MapPin, Check, Send, Linkedin, Github, Instagram, AlertCircle } from "lucide-react";
+import emailjs from "@emailjs/browser";
 import { Dock, DockIcon } from "./magicui/dock";
 
 export function ContactSection() {
@@ -9,25 +10,76 @@ export function ContactSection() {
     name: "",
     email: "",
     message: "",
+    botField: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) return;
+    if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) return;
+
+    // Honeypot spam check
+    if (formState.botField) {
+      setIsSubmitted(true);
+      return;
+    }
 
     setIsSubmitting(true);
-    // Simulate interactive smooth submission
-    setTimeout(() => {
+    setErrorMessage(null);
+
+    const serviceId = (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined)?.trim();
+    const templateId = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined)?.trim();
+    const publicKey = (import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string | undefined)?.trim();
+
+    if (!serviceId || !templateId || !publicKey) {
+      setErrorMessage(
+        "Email service is currently awaiting configuration. Please set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY."
+      );
       setIsSubmitting(false);
-      setIsSubmitted(true);
-      // Construct mailto link as backup
-      const mailtoUrl = `mailto:gadikishore44@gmail.com?subject=Contact from ${encodeURIComponent(
-        formState.name
-      )}&body=${encodeURIComponent(formState.message + "\n\nReply to: " + formState.email)}`;
-      window.location.href = mailtoUrl;
-    }, 600);
+      return;
+    }
+
+    try {
+      const templateParams = {
+        name: formState.name.trim(),
+        from_name: formState.name.trim(),
+        email: formState.email.trim(),
+        from_email: formState.email.trim(),
+        reply_to: formState.email.trim(),
+        message: formState.message.trim(),
+        to_email: "gadikishore44@gmail.com",
+      };
+
+      const result = await emailjs.send(
+        serviceId,
+        templateId,
+        templateParams,
+        publicKey
+      );
+
+      if (result.status === 200 || result.text === "OK") {
+        setIsSubmitted(true);
+        setFormState({
+          name: "",
+          email: "",
+          message: "",
+          botField: "",
+        });
+      } else {
+        setErrorMessage("Failed to deliver message. Please try again or email directly.");
+      }
+    } catch (err: unknown) {
+      console.error("EmailJS dispatch error:", err);
+      const errText =
+        err && typeof err === "object" && "text" in err && typeof (err as { text: unknown }).text === "string"
+          ? (err as { text: string }).text
+          : "Failed to deliver message. Please check your connection or email directly at gadikishore44@gmail.com";
+      setErrorMessage(errText);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -184,6 +236,20 @@ export function ContactSection() {
                   />
                 </div>
 
+                {/* Honeypot field for anti-spam bots */}
+                <input
+                  type="text"
+                  name="_honey"
+                  value={formState.botField}
+                  onChange={(e) =>
+                    setFormState({ ...formState, botField: e.target.value })
+                  }
+                  style={{ display: "none" }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
                 <AnimatePresence>
                   {isSubmitted && (
                     <motion.div
@@ -192,8 +258,31 @@ export function ContactSection() {
                       exit={{ opacity: 0 }}
                       className="p-3 rounded-md bg-[#16A34A]/10 border border-[#16A34A]/30 text-[#16A34A] text-xs font-mono flex items-center gap-2"
                     >
-                      <Check className="w-4 h-4" />
-                      <span>Opening your email client to send message!</span>
+                      <Check className="w-4 h-4 shrink-0" />
+                      <span>Message delivered successfully! I will respond to your email soon.</span>
+                    </motion.div>
+                  )}
+
+                  {errorMessage && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      className="p-3 rounded-md bg-[#E10600]/10 border border-[#E10600]/30 text-[#E10600] text-xs font-mono flex items-start gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <div>
+                        <p>{errorMessage}</p>
+                        <p className="mt-1">
+                          You can also reach me directly at{" "}
+                          <a
+                            href="mailto:gadikishore44@gmail.com"
+                            className="underline hover:text-white font-semibold"
+                          >
+                            gadikishore44@gmail.com
+                          </a>
+                        </p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
