@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="studioLight" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FF9E4A"/>
+      <stop offset="45%" stop-color="#E76A24"/>
+      <stop offset="85%" stop-color="#C24914"/>
+      <stop offset="100%" stop-color="#8F2F0A"/>
+    </radialGradient>
+    <linearGradient id="bodyShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181818"/>
+      <stop offset="50%" stop-color="#101010"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </linearGradient>
+    <linearGradient id="skinBase" x1="0.3" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#F2B78D"/>
+      <stop offset="40%" stop-color="#DE9970"/>
+      <stop offset="80%" stop-color="#BC724B"/>
+      <stop offset="100%" stop-color="#8E4F32"/>
+    </linearGradient>
+    <linearGradient id="skinShadow" x1="0.2" y1="0.2" x2="0.9" y2="0.8">
+      <stop offset="0%" stop-color="#8A4A2F" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#4E2314" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Warm Amber Backdrop -->
+  <rect width="600" height="800" fill="url(#studioLight)"/>
+
+  <!-- Subtle Studio Vignette -->
+  <circle cx="280" cy="260" r="320" fill="#FFAA5C" opacity="0.3" filter="blur(40px)"/>
+
+  <!-- Torso & Black T-Shirt -->
+  <path d="M 120 800 C 130 580 180 430 270 410 C 300 440 370 430 390 410 C 470 430 510 570 530 800 Z" fill="url(#bodyShade)"/>
+  
+  <!-- Crewneck Collar Ring -->
+  <path d="M 270 410 C 290 438 360 438 380 410 C 370 422 300 422 270 410 Z" fill="#252525"/>
+
+  <!-- Neck & Shadow -->
+  <path d="M 275 415 C 270 330 275 280 285 240 C 330 260 365 245 375 240 C 380 280 375 340 375 415 C 345 425 305 425 275 415 Z" fill="url(#skinBase)"/>
+  <!-- Neck shadow cast by jaw -->
+  <path d="M 285 240 C 315 280 355 275 375 240 C 375 295 350 330 320 335 C 290 320 280 270 285 240 Z" fill="url(#skinShadow)"/>
+
+  <!-- Ears -->
+  <path d="M 370 200 C 395 205 395 245 370 255 Z" fill="#C97E56"/>
+  <path d="M 373 212 C 385 218 385 238 372 245 Z" fill="#8E4828"/>
+
+  <!-- Head / Face (3/4 Profile tilted slightly up and left) -->
+  <path d="M 230 195 C 235 150 280 120 340 120 C 385 125 390 170 380 230 C 365 290 315 320 275 305 C 240 290 225 240 230 195 Z" fill="url(#skinBase)"/>
+  
+  <!-- Left/Under Jaw Highlight -->
+  <path d="M 230 200 C 235 245 255 285 285 305 C 265 280 250 240 250 200 Z" fill="#FAD1B6" opacity="0.6"/>
+
+  <!-- Jawline & Shading -->
+  <path d="M 300 310 C 340 295 375 260 380 220 C 375 270 330 315 285 315 Z" fill="url(#skinShadow)"/>
+
+  <!-- Eyes looking up and left -->
+  <!-- Left Eye -->
+  <ellipse cx="260" cy="190" rx="9" ry="6" fill="#FFFFFF"/>
+  <ellipse cx="258" cy="189" rx="4.5" ry="4.5" fill="#201510"/>
+  <circle cx="257" cy="188" r="1.5" fill="#FFFFFF"/>
+  <path d="M 248 186 C 255 180 268 181 272 187" stroke="#22120C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Right Eye -->
+  <ellipse cx="310" cy="182" rx="10" ry="6.5" fill="#FFFFFF"/>
+  <ellipse cx="308" cy="181" rx="5" ry="5" fill="#201510"/>
+  <circle cx="306.5" cy="180" r="1.8" fill="#FFFFFF"/>
+  <path d="M 298 178 C 306 172 319 173 324 179" stroke="#22120C" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Eyebrows -->
+  <path d="M 245 174 C 255 168 268 170 275 175" stroke="#1D120B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M 296 166 C 310 160 326 162 332 169" stroke="#1D120B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Nose (3/4 Profile upward) -->
+  <path d="M 276 182 L 273 218 C 273 226 286 228 290 221 C 293 215 286 210 286 200" stroke="#AA5F3A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 273 224 C 278 227 286 226 288 221" stroke="#481F10" stroke-width="2" fill="none"/>
+
+  <!-- Mustache & Lips -->
+  <path d="M 268 245 C 276 241 292 242 298 247" stroke="#26160F" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M 272 254 C 280 258 290 257 296 253" stroke="#9A4833" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Goatee / Beard Stubble -->
+  <path d="M 275 285 C 282 298 294 297 302 288" stroke="#22150E" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <circle cx="288" cy="275" r="3" fill="#22150E" opacity="0.6"/>
+
+  <!-- Curly / Wavy Hair Crown & Volume -->
+  <!-- Base dark silhouette of hair -->
+  <path d="M 220 190 C 205 160 215 110 240 85 C 270 55 330 50 375 70 C 410 85 435 125 425 175 C 420 200 405 210 395 210 C 390 170 380 135 340 120 C 290 100 240 130 230 175 Z" fill="#13100E"/>
+  
+  <!-- Curly Ringlets and Texture -->
+  <!-- Top Curls -->
+  <path d="M 240 95 C 245 75 265 70 270 85 C 275 65 295 60 305 75 C 315 55 340 55 345 75 C 355 60 380 65 385 85 C 395 75 415 85 410 105" stroke="#1D1714" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M 230 120 C 220 105 235 90 250 100 C 255 85 275 80 285 95 C 295 80 320 80 325 100 C 340 85 365 90 370 110 C 385 100 405 110 405 130" stroke="#2C231E" stroke-width="9" stroke-linecap="round" fill="none"/>
+  
+  <!-- Forehead Curls overlay -->
+  <path d="M 238 140 C 248 120 270 130 265 145 C 278 130 300 135 295 152 C 310 138 335 140 330 158" stroke="#1A1411" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M 248 135 C 255 125 268 132 265 140" stroke="#42342B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <path d="M 285 132 C 295 122 308 128 302 140" stroke="#42342B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Back of Head Curls -->
+  <path d="M 405 140 C 420 155 415 180 398 195" stroke="#1A1411" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M 390 195 C 402 210 395 230 382 235" stroke="#1A1411" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+  <!-- Key Light Highlights on Left Side & Shoulders -->
+  <path d="M 125 780 C 135 600 175 470 240 425" stroke="#FF9C50" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.3"/>
+  <path d="M 228 190 C 228 170 235 155 245 145" stroke="#FFAC68" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+</svg>

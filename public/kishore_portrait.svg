@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1067" width="800" height="1067">
+  <defs>
+    <!-- Studio Amber Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="30%" r="75%" fx="55%" fy="25%">
+      <stop offset="0%" stop-color="#F2762C" />
+      <stop offset="35%" stop-color="#D95C18" />
+      <stop offset="70%" stop-color="#A93E08" />
+      <stop offset="100%" stop-color="#662202" />
+    </radialGradient>
+
+    <!-- Warm Key Light Glow -->
+    <radialGradient id="rimGlow" cx="70%" cy="35%" r="45%">
+      <stop offset="0%" stop-color="#FFA459" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#D95C18" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Skin Gradients -->
+    <linearGradient id="faceGrad" x1="100%" y1="30%" x2="20%" y2="80%">
+      <stop offset="0%" stop-color="#DE9E78" />
+      <stop offset="45%" stop-color="#BC7753" />
+      <stop offset="85%" stop-color="#84492C" />
+      <stop offset="100%" stop-color="#552714" />
+    </linearGradient>
+
+    <linearGradient id="neckGrad" x1="85%" y1="20%" x2="15%" y2="80%">
+      <stop offset="0%" stop-color="#B8734E" />
+      <stop offset="35%" stop-color="#8C4D2E" />
+      <stop offset="65%" stop-color="#4C2314" />
+      <stop offset="100%" stop-color="#240D05" />
+    </linearGradient>
+
+    <linearGradient id="shirtGrad" x1="40%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#181819" />
+      <stop offset="50%" stop-color="#0F0F10" />
+      <stop offset="100%" stop-color="#080809" />
+    </linearGradient>
+
+    <linearGradient id="hairHighlight" x1="80%" y1="10%" x2="20%" y2="90%">
+      <stop offset="0%" stop-color="#4A3022" />
+      <stop offset="30%" stop-color="#261A13" />
+      <stop offset="100%" stop-color="#0B0908" />
+    </linearGradient>
+
+    <!-- Subtle vignette -->
+    <linearGradient id="vignette" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="70%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="1067" fill="url(#bgGrad)" />
+  <circle cx="560" cy="380" r="350" fill="url(#rimGlow)" />
+  <rect width="800" height="1067" fill="url(#vignette)" />
+
+  <!-- Backdrop warm light texture -->
+  <g opacity="0.06">
+    <circle cx="200" cy="150" r="280" fill="#FFF" />
+    <circle cx="650" cy="500" r="320" fill="#FFC799" />
+  </g>
+
+  <!-- Silhouette & Body: Black T-Shirt -->
+  <g id="clothing">
+    <!-- Main Torso -->
+    <path d="M 80 1067 L 95 690 Q 110 630 180 575 Q 265 510 330 470 Q 370 450 435 450 Q 500 450 565 480 Q 640 525 700 585 Q 735 625 745 680 L 760 1067 Z" fill="url(#shirtGrad)" />
+    
+    <!-- T-Shirt Crew Collar -->
+    <path d="M 330 470 Q 425 545 520 475 Q 495 500 425 505 Q 355 500 330 470 Z" fill="#202022" />
+    <path d="M 328 472 Q 425 548 522 477" fill="none" stroke="#2B2B2D" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Sleeve folds and chest lighting -->
+    <path d="M 180 575 Q 240 680 230 820 L 210 1067" fill="none" stroke="#161617" stroke-width="4" />
+    <path d="M 640 575 Q 615 670 610 800 L 600 1067" fill="none" stroke="#171718" stroke-width="4" />
+    <path d="M 340 570 Q 390 620 400 750" fill="none" stroke="#19191B" stroke-width="3" />
+    <path d="M 480 550 Q 460 620 470 780" fill="none" stroke="#1B1B1D" stroke-width="3" />
+    <!-- Subtle shoulder rim catch -->
+    <path d="M 565 480 Q 640 525 700 585" fill="none" stroke="#68391F" stroke-width="3" opacity="0.6" />
+  </g>
+
+  <!-- Neck and Throat -->
+  <g id="neck">
+    <path d="M 345 420 Q 340 475 330 480 Q 425 530 520 475 Q 515 425 510 395 Q 480 390 440 380 Q 370 385 345 420 Z" fill="url(#neckGrad)" />
+    <!-- Cast Shadow under Chin -->
+    <path d="M 330 350 Q 380 430 460 380 Q 400 440 340 460 Q 330 410 330 350 Z" fill="#2B1208" opacity="0.85" />
+    <!-- Right side neck light -->
+    <path d="M 450 380 Q 495 410 515 470 Q 500 440 470 410 Z" fill="#C9845E" opacity="0.85" />
+    <!-- Laryngeal prominence / Adam apple highlight -->
+    <ellipse cx="435" cy="420" rx="10" ry="16" fill="#A96541" opacity="0.4" />
+  </g>
+
+  <!-- Head, Jaw and Face -->
+  <g id="face">
+    <!-- Main Face Contour (Looking 3/4 right, upward) -->
+    <path d="M 305 285 Q 290 325 320 375 Q 355 415 410 400 Q 450 388 470 355 Q 485 325 488 280 Q 490 235 480 195 Q 440 180 370 185 Q 315 220 305 285 Z" fill="url(#faceGrad)" />
+
+    <!-- Strong cheekbone & temple highlight (Right) -->
+    <path d="M 440 220 Q 475 250 480 300 Q 470 340 445 365 Q 460 330 460 280 Q 455 240 440 220 Z" fill="#E6A882" opacity="0.9" />
+
+    <!-- Forehead Highlight -->
+    <ellipse cx="400" cy="210" rx="55" ry="30" fill="#DE9F7B" opacity="0.85" />
+    <ellipse cx="430" cy="205" rx="30" ry="18" fill="#F0BCA0" opacity="0.6" />
+
+    <!-- Nose (3/4 Profile, refined and distinct) -->
+    <g id="nose">
+      <path d="M 405 210 Q 425 245 435 280 Q 442 295 438 305 Q 430 312 418 308 Q 408 304 402 295 Q 415 290 418 280 Q 412 250 405 210 Z" fill="#BD7954" />
+      <!-- Nose Ridge Highlight -->
+      <path d="M 412 225 Q 426 255 434 285 Q 437 295 434 300 Q 430 302 425 298 Q 422 288 416 265 Z" fill="#F3C3A8" opacity="0.95" />
+      <!-- Nostril shadow -->
+      <path d="M 420 305 Q 425 308 428 304 Q 428 298 422 300 Z" fill="#3D1A0E" />
+    </g>
+
+    <!-- Eyes (Looking up and right) -->
+    <!-- Left Eye (in slight shadow) -->
+    <g id="leftEye">
+      <path d="M 330 240 Q 345 233 365 238 Q 350 248 330 240 Z" fill="#582C1A" />
+      <ellipse cx="350" cy="239" rx="6" ry="6" fill="#1C100B" />
+      <circle cx="352" cy="237" r="1.5" fill="#FFF" opacity="0.9" />
+      <!-- Left Eyebrow -->
+      <path d="M 320 226 Q 345 216 368 223" fill="none" stroke="#211510" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    <!-- Right Eye (catching light) -->
+    <g id="rightEye">
+      <path d="M 412 232 Q 430 223 452 230 Q 436 242 412 232 Z" fill="#713B22" />
+      <ellipse cx="433" cy="231" rx="8" ry="8" fill="#180C07" />
+      <ellipse cx="435" cy="230" rx="4" ry="4" fill="#3A1C0F" />
+      <circle cx="436" cy="228" r="2.5" fill="#FFFFFF" />
+      <circle cx="432" cy="233" r="1" fill="#FFC9A8" opacity="0.7" />
+      <!-- Right Eyebrow (Expressive, naturally arched) -->
+      <path d="M 405 218 Q 430 206 460 216" fill="none" stroke="#1A110D" stroke-width="5" stroke-linecap="round" />
+      <path d="M 410 217 Q 432 208 456 217" fill="none" stroke="#3A2216" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Lips and Mouth -->
+    <g id="mouth">
+      <!-- Upper Lip -->
+      <path d="M 390 340 Q 412 334 430 338 Q 412 344 390 340 Z" fill="#884932" />
+      <!-- Lower Lip (catching warm light) -->
+      <path d="M 392 343 Q 412 358 428 344 Q 412 352 392 343 Z" fill="#BD7056" />
+      <ellipse cx="412" cy="347" rx="10" ry="3" fill="#D98C72" opacity="0.7" />
+    </g>
+
+    <!-- Mustache (Soft, wispy, authentic) -->
+    <g id="mustache" opacity="0.85">
+      <path d="M 385 333 Q 405 326 432 332" fill="none" stroke="#1A120E" stroke-width="3" stroke-linecap="round" />
+      <path d="M 390 335 Q 410 329 428 335" fill="none" stroke="#2E1C14" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Chin & Goatee Beard -->
+    <g id="beard" opacity="0.8">
+      <!-- Chin shading -->
+      <path d="M 395 365 Q 412 375 425 365 Q 415 390 395 385 Z" fill="#2A160F" />
+      <!-- Light stubble on chin -->
+      <ellipse cx="412" cy="380" rx="14" ry="12" fill="#1C100C" opacity="0.6" />
+      <!-- Jawline contour stubble -->
+      <path d="M 330 360 Q 370 395 410 395 Q 445 380 465 350" fill="none" stroke="#24130D" stroke-width="3" stroke-dasharray="3,2" opacity="0.7" />
+    </g>
+
+    <!-- Ear (Right ear visible) -->
+    <g id="ear">
+      <path d="M 472 260 Q 498 275 492 315 Q 480 340 465 340 Q 475 310 472 260 Z" fill="#B36B46" />
+      <path d="M 478 280 Q 488 290 484 315" fill="none" stroke="#7E4327" stroke-width="3" />
+      <!-- Ear lobe highlight -->
+      <circle cx="475" cy="330" r="5" fill="#C9805B" />
+    </g>
+  </g>
+
+  <!-- Voluminous Curly Black Hair (Signature Characteristic) -->
+  <g id="curlyHair">
+    <!-- Base Hair Mass -->
+    <path d="M 270 290 Q 250 240 275 180 Q 300 120 370 85 Q 450 70 510 100 Q 560 135 560 190 Q 560 240 525 285 Q 515 250 490 200 Q 430 170 370 180 Q 305 190 295 260 Z" fill="#0C0A09" />
+
+    <!-- Textured Curls - Medium Tones -->
+    <!-- Front and Crown Curl Rings -->
+    <g fill="#191411" stroke="#251C17" stroke-width="2">
+      <!-- Crown Curls -->
+      <circle cx="340" cy="120" r="28" />
+      <circle cx="380" cy="98" r="32" />
+      <circle cx="430" cy="95" r="30" />
+      <circle cx="475" cy="115" r="28" />
+      <circle cx="515" cy="140" r="26" />
+      <circle cx="535" cy="180" r="24" />
+
+      <!-- Mid Curls -->
+      <circle cx="310" cy="155" r="26" />
+      <circle cx="355" cy="145" r="28" />
+      <circle cx="405" cy="130" r="30" />
+      <circle cx="455" cy="135" r="28" />
+      <circle cx="495" cy="165" r="26" />
+
+      <!-- Lower / Forehead Curl Strands -->
+      <circle cx="300" cy="210" r="24" />
+      <circle cx="345" cy="185" r="25" />
+      <circle cx="390" cy="170" r="26" />
+      <circle cx="435" cy="175" r="25" />
+      <circle cx="470" cy="205" r="24" />
+    </g>
+
+    <!-- Top & Edge Individual Springy Curl Loops (Signature Look) -->
+    <g fill="none" stroke="#38261C" stroke-width="4" stroke-linecap="round">
+      <path d="M 330 110 Q 350 85 370 105 Q 385 85 410 95" />
+      <path d="M 405 85 Q 425 65 445 80 Q 465 70 480 90" />
+      <path d="M 470 85 Q 495 80 510 105 Q 530 115 540 140" />
+      <path d="M 525 130 Q 550 150 550 175 Q 555 200 540 220" />
+      <path d="M 285 170 Q 270 140 300 125 Q 320 105 340 120" />
+      <path d="M 265 210 Q 250 185 275 165" />
+      <path d="M 265 250 Q 255 220 280 205" />
+    </g>
+
+    <!-- Front Tendril Curls resting gently over forehead -->
+    <g fill="none" stroke="#1D1511" stroke-width="5" stroke-linecap="round">
+      <path d="M 350 165 Q 365 190 355 205" />
+      <path d="M 380 160 Q 395 195 385 212" />
+      <path d="M 410 155 Q 425 185 420 202" />
+      <path d="M 440 160 Q 455 190 450 205" />
+      <path d="M 465 175 Q 480 200 472 215" />
+    </g>
+
+    <!-- Studio Rim Light on Hair (Golden Orange Backlight from Right) -->
+    <g fill="none" stroke="#D96F28" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+      <path d="M 460 78 Q 485 75 510 98" />
+      <path d="M 505 95 Q 535 110 548 138" />
+      <path d="M 540 135 Q 562 165 558 195" />
+      <path d="M 552 190 Q 558 220 540 245" />
+      <path d="M 535 240 Q 540 265 525 285" />
+      <!-- Topmost curl tips catching bright amber light -->
+      <path d="M 410 75 Q 430 65 450 75" stroke="#FFA75E" stroke-width="2.5" />
+      <path d="M 480 82 Q 505 85 520 105" stroke="#FFA75E" stroke-width="2.5" />
+    </g>
+  </g>
+
+  <!-- Studio Lighting Overlay Vignette -->
+  <radialGradient id="studioLighting" cx="65%" cy="30%" r="60%">
+    <stop offset="0%" stop-color="#FFA860" stop-opacity="0.12" />
+    <stop offset="50%" stop-color="#FF6A00" stop-opacity="0.04" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.2" />
+  </radialGradient>
+  <rect width="800" height="1067" fill="url(#studioLighting)" pointer-events="none" />
+</svg>
