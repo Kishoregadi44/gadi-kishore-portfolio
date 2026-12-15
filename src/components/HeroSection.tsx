@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { Globe } from "./magicui/globe";
 import { ArrowDown, ArrowUpRight, Compass, Sparkles } from "lucide-react";
-import { ResumeDownload } from "./ResumeDownload";
 
 export function HeroSection() {
   return (
@@ -62,7 +61,6 @@ export function HeroSection() {
               <ArrowUpRight className="w-4 h-4" />
             </motion.a>
 
-            <ResumeDownload />
           </div>
         </motion.div>
 

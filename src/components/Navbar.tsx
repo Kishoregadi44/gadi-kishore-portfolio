@@ -79,7 +79,7 @@ export function Navbar() {
 
       {/* Right Controls */}
       <div className="pointer-events-auto flex items-center gap-3">
-        <ResumeDownload compact className="hidden sm:inline-flex" />
+        <ResumeDownload compact />
         {/* MagicUI Animated Theme Toggler */}
         <AnimatedThemeToggler
           variant="circle"
