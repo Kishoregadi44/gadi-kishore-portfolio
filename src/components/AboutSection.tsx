@@ -153,11 +153,11 @@ export function AboutSection() {
             </h2>
 
             <p className="text-[#B3B3B3] text-base sm:text-lg leading-relaxed mb-6">
-              I am pursuing a Bachelor's Degree at{" "}
+              I am pursuing a{" "}
               <strong className="text-white font-medium">
-                Vignan's Institute of Information Technology
+                B.Tech in Artificial Intelligence and Data Science
               </strong>{" "}
-              (2024–2028), based in Visakhapatnam, India. My current SGPA is 7.5.
+              at Vignan's Institute of Information Technology (2024–2028), based in Visakhapatnam, India. My current SGPA is 7.5.
             </p>
 
             <p className="text-[#999999] text-sm sm:text-base leading-relaxed mb-6">

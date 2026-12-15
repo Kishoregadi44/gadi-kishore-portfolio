@@ -26,10 +26,15 @@ export function DomainsSection() {
     },
     {
       num: "02.",
-      title: "FRAMEWORKS & RUNTIME",
-      desc: "Building service and application foundations with a focused runtime layer for intelligent software systems.",
+      title: "TECHNOLOGIES",
+      desc: "Building service, data, and application foundations with technologies used across intelligent software systems.",
       skills: [
+        "FastAPI",
         "Node.js",
+        "scikit-learn",
+        "Gemini API",
+        "Supabase",
+        "SQLite",
       ],
     },
     {
@@ -46,8 +51,6 @@ export function DomainsSection() {
       title: "TOOLS & PLATFORMS",
       desc: "Working with the development, collaboration, notebook, container, and deployment tools that support project delivery.",
       skills: [
-        "Claude Code",
-        "OpenAI Codex",
         "Git",
         "GitHub",
         "VS Code",
