@@ -2,6 +2,8 @@
 
 Personal portfolio for Gadi Kishore, an aspiring AI Engineer focused on Python, AI agents, intelligent automation, machine learning, computer vision, predictive analytics, and data-driven applications.
 
+**Live portfolio:** [gadi-kishore-portfolio.vercel.app](https://gadi-kishore-portfolio.vercel.app)
+
 ## Featured projects
 
 1. **Personal AI Agent** - Intelligent job application automation with guarded workflows, evidence-linked summaries, structured validation, Telegram approvals, and deterministic matching.
@@ -53,7 +55,7 @@ No deployment manifest or CI workflow is committed in this repository. For a sta
 
 ## Links
 
-- Portfolio: https://gadi-kishore-portfolio.ai.studio/
+- Portfolio: https://gadi-kishore-portfolio.vercel.app
 - GitHub: https://github.com/Kishoregadi44
 - LinkedIn: https://www.linkedin.com/in/kishore-gadi-688a74384/
 
