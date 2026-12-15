@@ -69,7 +69,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         </div>
 
         <p className="font-mono text-xs md:text-sm text-white/50 tracking-wider uppercase max-w-xl mx-auto mb-10">
-          AI/ML Developer • F1 Telemetry Explorer • Full-Stack Builder
+          Aspiring AI Engineer • Python • AI Agents & Automation
         </p>
 
         {/* Number Ticker & Progress Bar */}
@@ -103,9 +103,9 @@ export function Preloader({ onComplete }: PreloaderProps) {
       {/* Bottom Bar */}
       <div className="flex items-center justify-between border-t border-white/10 pt-5 font-mono text-xs text-white/50">
         <div className="flex items-center gap-4">
-          <span>BATCH 2024–2028</span>
+          <span>VIIT • BATCH 2024–2028</span>
           <span className="hidden sm:inline">•</span>
-          <span className="hidden sm:inline">VIIT AI&DS</span>
+          <span className="hidden sm:inline">AI ENGINEERING PORTFOLIO</span>
         </div>
         <div>
           {progressComplete ? (

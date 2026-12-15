@@ -15,37 +15,45 @@ export function DomainsSection() {
   const domains: DomainItem[] = [
     {
       num: "01.",
-      title: "AI & MACHINE LEARNING",
-      desc: "Developing CNN image classification, predictive healthcare models, and LLM-driven agents powered by Google Gemini and IBM Watsonx.",
+      title: "LANGUAGES",
+      desc: "Core programming and web markup foundations used across AI, analytics, and interactive application work.",
       skills: [
         "Python",
-        "CNN & Deep Learning",
-        "Google Gemini SDK",
-        "IBM Watsonx",
-        "Flask API",
+        "C",
+        "HTML5",
+        "CSS3",
       ],
     },
     {
       num: "02.",
-      title: "FULL-STACK & INTELLIGENT DASHBOARDS",
-      desc: "Building responsive frontend interfaces in React/Vite, F1-inspired telemetry visualizers, and robust Node.js backend microservices.",
+      title: "FRAMEWORKS & RUNTIME",
+      desc: "Building service and application foundations with a focused runtime layer for intelligent software systems.",
       skills: [
-        "React & Vite",
-        "TypeScript",
-        "Node.js / Express",
-        "Tailwind CSS",
-        "Streamlit",
+        "Node.js",
       ],
     },
     {
       num: "03.",
-      title: "ENGINEERING & SYSTEM FOUNDATIONS",
-      desc: "Strengthening algorithmic thinking, structured C programming, Git version control, and enterprise software practices.",
+      title: "CORE CONCEPTS",
+      desc: "Applying algorithmic thinking and machine learning fundamentals to project design, experimentation, and technical problem-solving.",
       skills: [
-        "C Programming (Cisco)",
-        "HackerRank Certified",
-        "Deloitte Simulation",
-        "Git & GitHub",
+        "Data Structures and Algorithms",
+        "Machine Learning Fundamentals",
+      ],
+    },
+    {
+      num: "04.",
+      title: "TOOLS & PLATFORMS",
+      desc: "Working with the development, collaboration, notebook, container, and deployment tools that support project delivery.",
+      skills: [
+        "Claude Code",
+        "OpenAI Codex",
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Google Colab",
+        "Docker",
+        "Render",
       ],
     },
   ];
@@ -57,14 +65,14 @@ export function DomainsSection() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end pb-8 mb-8 border-b border-white/10 gap-6">
           <div>
             <span className="inline-block font-mono text-[11px] tracking-wider uppercase px-2.5 py-1 rounded border border-white/20 text-white/80 mb-3">
-              STUDENT CAPABILITIES
+              TECHNICAL SKILLS
             </span>
             <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-white">
-              WHAT I'M BUILDING
+              SKILLS SYSTEM
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-white/60 leading-relaxed">
-            Transforming academic foundations into applied software solutions through continuous experimentation, design, and competitive sprints.
+            Technical skills separated from project-specific stacks, with personal interests in Formula 1 telemetry and sketching kept in the profile above.
           </p>
         </div>
 

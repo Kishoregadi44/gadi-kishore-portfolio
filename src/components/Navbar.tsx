@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { HyperText } from "./magicui/hyper-text";
 import { ArrowUpRight } from "lucide-react";
 import { AnimatedThemeToggler } from "./magicui/animated-theme-toggler";
+import { ResumeDownload } from "./ResumeDownload";
 
 export function Navbar() {
   const prefersReducedMotion = useReducedMotion();
@@ -78,6 +79,7 @@ export function Navbar() {
 
       {/* Right Controls */}
       <div className="pointer-events-auto flex items-center gap-3">
+        <ResumeDownload compact className="hidden sm:inline-flex" />
         {/* MagicUI Animated Theme Toggler */}
         <AnimatedThemeToggler
           variant="circle"

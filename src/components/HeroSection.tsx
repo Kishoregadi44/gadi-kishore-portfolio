@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { Globe } from "./magicui/globe";
 import { ArrowDown, ArrowUpRight, Compass, Sparkles } from "lucide-react";
+import { ResumeDownload } from "./ResumeDownload";
 
 export function HeroSection() {
   return (
@@ -20,23 +21,23 @@ export function HeroSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]"></span>
               </span>
-              VIIT AI&DS (2024–2028)
+              ASPIRING AI ENGINEER
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] tracking-wider text-black/60 dark:text-white/60 uppercase">
               <Sparkles className="w-3 h-3 text-[#E10600]" />
-              F1 & AI BUILDER
+              PYTHON | AI AGENTS & AUTOMATION
             </span>
           </div>
 
           {/* Large Hero Title */}
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[88px] leading-[0.92] tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2] mb-7">
-            LEARNING. BUILDING.<br />
-            CREATING INTELLIGENT<br />
-            SOFTWARE SYSTEMS.
+            ASPIRING AI ENGINEER.<br />
+            PYTHON.<br />
+            AI AGENTS & AUTOMATION.
           </h1>
 
           <p className="text-lg sm:text-xl text-[#333333] dark:text-[#B3B3B3] leading-relaxed max-w-xl mb-9 font-normal">
-            I'm <strong className="font-semibold text-[#121212] dark:text-white">Gadi Kishore</strong>, an AI & Data Science student at VIIT passionate about building AI/ML models, scalable web applications, and Formula 1 telemetry interfaces.
+            I'm <strong className="font-semibold text-[#121212] dark:text-white">Gadi Kishore</strong>, an aspiring AI Engineer with foundations in Python, data structures, and machine learning. I build AI agents, intelligent automation, predictive analytics, and computer vision projects with an emphasis on project design and technical problem-solving.
           </p>
 
           {/* Action Buttons */}
@@ -60,6 +61,8 @@ export function HeroSection() {
               <span>LET'S CONNECT</span>
               <ArrowUpRight className="w-4 h-4" />
             </motion.a>
+
+            <ResumeDownload />
           </div>
         </motion.div>
 

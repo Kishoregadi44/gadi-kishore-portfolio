@@ -144,7 +144,7 @@ export function AboutSection() {
               </span>
               <span className="font-mono text-[11px] text-white/50 uppercase tracking-wider flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-[#E10600]" />
-                AI&DS UNDERGRADUATE
+                ASPIRING AI ENGINEER
               </span>
             </div>
 
@@ -153,15 +153,15 @@ export function AboutSection() {
             </h2>
 
             <p className="text-[#B3B3B3] text-base sm:text-lg leading-relaxed mb-6">
-              I am an Artificial Intelligence & Data Science undergraduate at{" "}
+              I am pursuing a Bachelor's Degree at{" "}
               <strong className="text-white font-medium">
                 Vignan's Institute of Information Technology
               </strong>{" "}
-              (Batch 2024–2028), based in Visakhapatnam, India.
+              (2024–2028), based in Visakhapatnam, India. My current SGPA is 7.5.
             </p>
 
             <p className="text-[#999999] text-sm sm:text-base leading-relaxed mb-6">
-              Beyond core programming, I am an avid{" "}
+              My work explores AI agents, intelligent automation, predictive analytics, and computer vision. Beyond core programming, I am an avid{" "}
               <strong className="text-white font-medium">Formula 1 enthusiast</strong>{" "}
               with a deep interest in motorsport telemetry, race strategy analytics, and timing visualizers. I pair technical engineering with a passion for{" "}
               <strong className="text-white font-medium">creative sketching</strong>, translating pencil-and-paper concepts into high-precision, interactive software systems.

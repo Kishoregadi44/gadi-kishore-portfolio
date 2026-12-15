@@ -4,6 +4,19 @@ import { CheckCircle2 } from "lucide-react";
 export function CertificationsSection() {
   const certs = [
     {
+      issuer: "AICTE • EDUSKILLS",
+      tag: "INTERNSHIP",
+      tagColor: "text-[#E10600]",
+      title: "AI-ML VIRTUAL INTERNSHIP",
+      desc: "AI and machine learning virtual internship completed through the AICTE and EduSkills program.",
+      logo: (
+        <div className="font-display text-3xl sm:text-4xl tracking-wide text-[#E10600] text-center">
+          AI-ML
+          <span className="block text-base text-[#555555] dark:text-[#A0A0A0] tracking-widest">AICTE × EDUSKILLS</span>
+        </div>
+      ),
+    },
+    {
       issuer: "COGNITIVE CLASS • IBM",
       tag: "DATA SCIENCE",
       tagColor: "text-[#2563EB]",
@@ -54,8 +67,8 @@ export function CertificationsSection() {
       issuer: "CISCO NETWORKING ACADEMY",
       tag: "SYSTEMS",
       tagColor: "text-[#0284C7]",
-      title: "C ESSENTIALS & PROGRAMMING",
-      desc: "Core low-level systems programming, memory management, and data structures.",
+      title: "PYTHON ESSENTIALS 1",
+      desc: "Python fundamentals credential from Cisco Networking Academy.",
       logo: (
         <div className="font-body font-black text-3xl sm:text-4xl tracking-widest text-[#049FD9]">
           CISCO
@@ -88,19 +101,19 @@ export function CertificationsSection() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end pb-8 mb-8 border-b border-[rgba(18,18,18,0.16)] dark:border-white/10 gap-6">
           <div>
             <span className="inline-block font-mono text-[11px] tracking-wider uppercase px-2.5 py-1 rounded border border-[rgba(18,18,18,0.2)] dark:border-white/15 bg-white/60 dark:bg-white/5 text-[#121212] dark:text-[#F4F4F2] mb-3">
-              VERIFIED CREDENTIALS
+              CERTIFICATIONS
             </span>
             <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2]">
               TOP CERTIFICATIONS
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-[#666666] dark:text-[#A0A0A0] leading-relaxed">
-            Four foundational industry credentials demonstrating data science, enterprise development, and core programming rigor.
+            Five foundational credentials spanning AI/ML, Python, enterprise development, and programming fundamentals.
           </p>
         </div>
 
         {/* 2x2 Cert Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {certs.map((cert, idx) => (
             <motion.div
               key={cert.title}
@@ -127,7 +140,7 @@ export function CertificationsSection() {
               <div className="border-t border-[#ECECE8] dark:border-white/10 pt-4">
                 <div className="flex items-center gap-1.5 text-xs text-[#16A34A] font-mono mb-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>VERIFIED ASSESSMENT</span>
+                  <span>CERTIFICATION</span>
                 </div>
                 <h3 className="font-display text-2xl tracking-wide uppercase text-[#121212] dark:text-[#F4F4F2] mb-1">
                   {cert.title}

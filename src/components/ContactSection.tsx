@@ -64,7 +64,7 @@ export function ContactSection() {
                         LOCATION
                       </div>
                       <div className="font-medium text-[#222] dark:text-white">
-                        Visakhapatnam, Andhra Pradesh, India
+                        Visakhapatnam, India
                       </div>
                     </div>
                   </div>
@@ -98,7 +98,7 @@ export function ContactSection() {
                     className="mx-0 w-fit h-14 bg-[#F4F4F2] dark:bg-[#202020] border border-[rgba(18,18,18,0.14)] dark:border-white/10 px-2.5 shadow-sm"
                   >
                     <DockIcon
-                      href="https://www.linkedin.com/in/kishore-gadi-688a74384"
+                      href="https://www.linkedin.com/in/kishore-gadi-688a74384/"
                       target="_blank"
                       label="LinkedIn"
                       className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#0A66C2] hover:text-white dark:hover:bg-[#0A66C2] transition-colors"
@@ -193,7 +193,7 @@ export function ContactSection() {
                       className="p-3 rounded-md bg-[#16A34A]/10 border border-[#16A34A]/30 text-[#16A34A] text-xs font-mono flex items-center gap-2"
                     >
                       <Check className="w-4 h-4" />
-                      <span>Opening your email client to send message!</span>
+                      <span>Email client opened — complete the send there.</span>
                     </motion.div>
                   )}
                 </AnimatePresence>
