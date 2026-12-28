@@ -20,7 +20,7 @@ export function HeroSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]"></span>
               </span>
-              OPEN TO AI / GENAI INTERNSHIPS
+              OPEN TO AI / GEN AI INTERNSHIPS
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-black/70 dark:text-white/70 uppercase">
               <Sparkles className="w-3 h-3 text-[#E10600] shrink-0" />
@@ -33,7 +33,7 @@ export function HeroSection() {
             <span className="block">GADI KISHORE</span>
             {" "}
             <br className="hidden" />
-            <span className="block text-[#E10600]">AI / GENAI ENGINEER</span>
+            <span className="block text-[#E10600]">AI / GEN AI ENGINEER</span>
             {" "}
             <br className="hidden" />
             <span className="block">INTERN CANDIDATE</span>

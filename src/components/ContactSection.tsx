@@ -85,7 +85,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="w-full py-24 sm:py-28 bg-[#121212] dark:bg-[#0E0E0E] text-[#F4F4F2] scroll-mt-12 border-t border-b border-white/10"
+      className="w-full py-24 sm:py-28 bg-[#121212] dark:bg-[#0E0E0E] text-[#F4F4F2] scroll-mt-32 border-t border-b border-white/10"
     >
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="text-center mb-16">
@@ -107,7 +107,7 @@ export function ContactSection() {
                   GET IN TOUCH
                 </h3>
                 <p className="text-sm sm:text-base text-[#A0A0A0] leading-relaxed mb-8">
-                  I am open to AI/GenAI internships, student research collaborations, and software engineering opportunities.
+                  I am open to AI/Gen AI internships, student research collaborations, and software engineering opportunities.
                 </p>
 
                 {/* Location & Email Details */}

@@ -88,7 +88,7 @@ export function AboutSection() {
               </span>
               <span className="font-mono text-[11px] text-white/50 uppercase tracking-wider flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-[#E10600]" />
-                AI / GENAI ENGINEER INTERN CANDIDATE
+                AI / GEN AI ENGINEER INTERN CANDIDATE
               </span>
             </div>
 
@@ -111,7 +111,7 @@ export function AboutSection() {
             {/* Quick Status Labels */}
             <div className="flex flex-wrap gap-x-6 gap-y-2 pt-4 border-t border-white/10 text-xs font-mono uppercase tracking-wider text-white/80">
               <span>
-                <span className="text-[#38BDF8] font-bold">FOCUS:</span> AI / GENAI ENGINEERING
+                <span className="text-[#38BDF8] font-bold">FOCUS:</span> AI / GEN AI ENGINEERING
               </span>
               <span>
                 <span className="text-[#16A34A] font-bold">STATUS:</span> OPEN TO INTERNSHIPS

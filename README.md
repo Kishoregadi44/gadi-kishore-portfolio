@@ -1,6 +1,6 @@
-# Gadi Kishore — AI / GenAI Engineer Intern Portfolio
+# Gadi Kishore — AI / Gen AI Engineer Intern Portfolio
 
-Personal portfolio for **Gadi Kishore**, a B.Tech Artificial Intelligence and Data Science undergraduate (2024–2028) targeting **AI / GenAI Engineer Intern** roles. Focused on Python backend APIs, multi-step LLM agent pipelines, intelligent automation workflows, computer vision systems, and data-driven applications.
+Personal portfolio for **Gadi Kishore**, a B.Tech Artificial Intelligence and Data Science undergraduate (2024–2028) targeting **AI / Gen AI Engineer Intern** roles. Focused on Python backend APIs, multi-step LLM agent pipelines, intelligent automation workflows, computer vision systems, and data-driven applications.
 
 **Live portfolio:** [https://gadi-kishore-portfolio.vercel.app/](https://gadi-kishore-portfolio.vercel.app/)
 
