@@ -31,7 +31,11 @@ export function HeroSection() {
           {/* Large Hero Title */}
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[84px] leading-[0.94] tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2] mb-7">
             <span className="block">GADI KISHORE</span>
+            {" "}
+            <br className="hidden" />
             <span className="block text-[#E10600]">AI / GENAI ENGINEER</span>
+            {" "}
+            <br className="hidden" />
             <span className="block">INTERN CANDIDATE</span>
           </h1>
 
