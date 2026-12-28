@@ -97,28 +97,28 @@ export function ContactSection() {
           </h2>
         </div>
 
-        {/* Contact White Container */}
-        <div className="bg-white dark:bg-[#151515] text-[#121212] dark:text-[#F4F4F2] rounded-2xl p-8 sm:p-12 shadow-2xl max-w-4xl mx-auto border border-black/5 dark:border-white/10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
+        {/* Contact Dark Layout (No Floating White Card) */}
+        <div className="border-t border-white/10 pt-12 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
             {/* Left Col */}
             <div className="md:col-span-5 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-4xl sm:text-5xl tracking-wide uppercase mb-3">
+                <h3 className="font-display text-4xl sm:text-5xl tracking-wide uppercase text-white mb-3">
                   GET IN TOUCH
                 </h3>
-                <p className="text-sm sm:text-base text-[#555555] dark:text-[#A0A0A0] leading-relaxed mb-8">
-                  I am open to summer internships, student research collaborations, and software engineering opportunities.
+                <p className="text-sm sm:text-base text-[#A0A0A0] leading-relaxed mb-8">
+                  I am open to AI/GenAI internships, student research collaborations, and software engineering opportunities.
                 </p>
 
                 {/* Location & Email Details */}
-                <div className="space-y-4 border-b border-[#EAEAEA] dark:border-white/10 pb-6 mb-6">
+                <div className="space-y-4 border-b border-white/10 pb-6 mb-6">
                   <div className="flex items-start gap-3 text-sm">
                     <MapPin className="w-4 h-4 text-[#E10600] shrink-0 mt-1" />
                     <div>
-                      <div className="font-mono text-[10px] text-[#777777] dark:text-[#999999] uppercase tracking-wider">
+                      <div className="font-mono text-[10px] text-[#999999] uppercase tracking-wider">
                         LOCATION
                       </div>
-                      <div className="font-medium text-[#222] dark:text-white">
+                      <div className="font-medium text-white">
                         Visakhapatnam, India
                       </div>
                     </div>
@@ -127,12 +127,12 @@ export function ContactSection() {
                   <div className="flex items-start gap-3 text-sm">
                     <Mail className="w-4 h-4 text-[#E10600] shrink-0 mt-1" />
                     <div>
-                      <div className="font-mono text-[10px] text-[#777777] dark:text-[#999999] uppercase tracking-wider">
+                      <div className="font-mono text-[10px] text-[#999999] uppercase tracking-wider">
                         EMAIL
                       </div>
                       <a
                         href="mailto:gadikishore44@gmail.com"
-                        className="font-medium text-[#111] dark:text-white hover:text-[#E10600] transition-colors"
+                        className="font-medium text-white hover:text-[#E10600] transition-colors"
                       >
                         gadikishore44@gmail.com
                       </a>
@@ -143,20 +143,20 @@ export function ContactSection() {
 
               {/* Social Profiles with MagicUI Dock Animation */}
               <div>
-                <div className="font-mono text-[11px] text-[#888888] dark:text-[#999999] uppercase tracking-wider mb-2.5 font-semibold">
+                <div className="font-mono text-[11px] text-[#999999] uppercase tracking-wider mb-2.5 font-semibold">
                   SOCIAL PROFILES // DOCK
                 </div>
                 <div className="pt-1">
                   <Dock
                     magnification={58}
                     distance={110}
-                    className="mx-0 w-fit h-14 bg-[#F4F4F2] dark:bg-[#202020] border border-[rgba(18,18,18,0.14)] dark:border-white/10 px-2.5 shadow-sm"
+                    className="mx-0 w-fit h-14 bg-[#1B1B1B] border border-white/10 px-2.5"
                   >
                     <DockIcon
                       href="https://www.linkedin.com/in/kishore-gadi-688a74384/"
                       target="_blank"
                       label="LinkedIn"
-                      className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#0A66C2] hover:text-white dark:hover:bg-[#0A66C2] transition-colors"
+                      className="bg-[#262626] text-white hover:bg-[#0A66C2] hover:text-white transition-colors"
                     >
                       <Linkedin className="w-4 h-4" />
                     </DockIcon>
@@ -164,7 +164,7 @@ export function ContactSection() {
                       href="https://github.com/Kishoregadi44"
                       target="_blank"
                       label="GitHub"
-                      className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#181717] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                      className="bg-[#262626] text-white hover:bg-white hover:text-black transition-colors"
                     >
                       <Github className="w-4 h-4" />
                     </DockIcon>
@@ -172,14 +172,14 @@ export function ContactSection() {
                       href="https://gadi-kishore-portfolio.vercel.app/"
                       target="_blank"
                       label="Portfolio"
-                      className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#121212] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+                      className="bg-[#262626] text-white hover:bg-white hover:text-black transition-colors"
                     >
                       <Globe className="w-4 h-4" />
                     </DockIcon>
                     <DockIcon
                       href="mailto:gadikishore44@gmail.com"
                       label="Email"
-                      className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#E10600] hover:text-white dark:hover:bg-[#E10600] transition-colors"
+                      className="bg-[#262626] text-white hover:bg-[#E10600] hover:text-white transition-colors"
                     >
                       <Mail className="w-4 h-4" />
                     </DockIcon>
@@ -189,10 +189,10 @@ export function ContactSection() {
             </div>
 
             {/* Right Col: Interactive Form */}
-            <div className="md:col-span-7">
+            <div className="md:col-span-7 p-6 sm:p-8 rounded-xl border border-white/10 bg-white/[0.03]">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[#555555] dark:text-[#A0A0A0] mb-1.5">
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[#A0A0A0] mb-1.5">
                     YOUR NAME
                   </label>
                   <input
@@ -203,12 +203,12 @@ export function ContactSection() {
                       setFormState({ ...formState, name: e.target.value })
                     }
                     placeholder="Alex Morgan"
-                    className="w-full px-4 py-3 rounded-md bg-[#F9F9F8] dark:bg-[#1E1E1E] border border-[#D8D8D4] dark:border-white/15 text-sm text-[#121212] dark:text-white focus:border-[#FF5A1F] dark:focus:border-[#FF5A1F] focus:bg-white dark:focus:bg-[#252525] focus:outline-hidden transition-colors"
+                    className="w-full px-4 py-3 rounded-md bg-[#181818] border border-white/15 text-sm text-white placeholder:text-white/30 focus:border-[#E10600] focus:bg-[#1E1E1E] focus:outline-hidden transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[#555555] dark:text-[#A0A0A0] mb-1.5">
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[#A0A0A0] mb-1.5">
                     EMAIL ADDRESS
                   </label>
                   <input
@@ -219,12 +219,12 @@ export function ContactSection() {
                       setFormState({ ...formState, email: e.target.value })
                     }
                     placeholder="alex@company.com"
-                    className="w-full px-4 py-3 rounded-md bg-[#F9F9F8] dark:bg-[#1E1E1E] border border-[#D8D8D4] dark:border-white/15 text-sm text-[#121212] dark:text-white focus:border-[#FF5A1F] dark:focus:border-[#FF5A1F] focus:bg-white dark:focus:bg-[#252525] focus:outline-hidden transition-colors"
+                    className="w-full px-4 py-3 rounded-md bg-[#181818] border border-white/15 text-sm text-white placeholder:text-white/30 focus:border-[#E10600] focus:bg-[#1E1E1E] focus:outline-hidden transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[#555555] dark:text-[#A0A0A0] mb-1.5">
+                  <label className="block font-mono text-[11px] uppercase tracking-wider text-[#A0A0A0] mb-1.5">
                     MESSAGE / OPPORTUNITY
                   </label>
                   <textarea
@@ -235,7 +235,7 @@ export function ContactSection() {
                       setFormState({ ...formState, message: e.target.value })
                     }
                     placeholder="Hi Kishore, I'd like to discuss an opportunity..."
-                    className="w-full px-4 py-3 rounded-md bg-[#F9F9F8] dark:bg-[#1E1E1E] border border-[#D8D8D4] dark:border-white/15 text-sm text-[#121212] dark:text-white focus:border-[#FF5A1F] dark:focus:border-[#FF5A1F] focus:bg-white dark:focus:bg-[#252525] focus:outline-hidden transition-colors"
+                    className="w-full px-4 py-3 rounded-md bg-[#181818] border border-white/15 text-sm text-white placeholder:text-white/30 focus:border-[#E10600] focus:bg-[#1E1E1E] focus:outline-hidden transition-colors"
                   />
                 </div>
 
@@ -303,7 +303,7 @@ export function ContactSection() {
                         }
                   }
                   whileTap={{ scale: 0.98 }}
-                  className="w-full bg-[#121212] hover:bg-[#FF5A1F] dark:bg-[#F4F4F2] dark:hover:bg-[#FF5A1F] dark:hover:text-white text-white dark:text-[#121212] font-display text-xl tracking-wider py-3.5 rounded-md flex items-center justify-center gap-2 transition-colors duration-300 cursor-pointer disabled:opacity-70 shadow-sm"
+                  className="w-full bg-[#F4F4F2] hover:bg-[#E10600] text-[#121212] hover:text-white font-display text-xl tracking-wider py-3.5 rounded-md flex items-center justify-center gap-2 transition-colors duration-300 cursor-pointer disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <>

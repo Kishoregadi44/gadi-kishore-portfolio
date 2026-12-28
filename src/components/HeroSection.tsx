@@ -14,7 +14,7 @@ export function HeroSection() {
           className="lg:col-span-7 flex flex-col justify-center"
         >
           {/* Status Badge */}
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex flex-wrap items-center gap-3 mb-6">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase px-3 py-1 rounded-full border border-[rgba(18,18,18,0.2)] dark:border-white/15 bg-white/60 dark:bg-white/5 text-[#121212] dark:text-[#F4F4F2]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75"></span>
@@ -22,21 +22,21 @@ export function HeroSection() {
               </span>
               OPEN TO AI / GENAI INTERNSHIPS
             </span>
-            <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] tracking-wider text-black/60 dark:text-white/60 uppercase">
-              <Sparkles className="w-3 h-3 text-[#E10600]" />
-              PYTHON | FASTAPI | LLM AGENTS
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-black/70 dark:text-white/70 uppercase">
+              <Sparkles className="w-3 h-3 text-[#E10600] shrink-0" />
+              <span>PYTHON | FASTAPI | LLM AGENTS</span>
             </span>
           </div>
 
           {/* Large Hero Title */}
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-[88px] leading-[0.92] tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2] mb-7">
-            GADI KISHORE.<br />
-            AI / GENAI ENGINEER<br />
-            INTERN CANDIDATE.
+          <h1 className="font-display text-5xl sm:text-7xl lg:text-[84px] leading-[0.94] tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2] mb-7">
+            <span className="block">GADI KISHORE</span>
+            <span className="block text-[#E10600]">AI / GENAI ENGINEER</span>
+            <span className="block">INTERN CANDIDATE</span>
           </h1>
 
           <p className="text-lg sm:text-xl text-[#333333] dark:text-[#B3B3B3] leading-relaxed max-w-xl mb-9 font-normal">
-            I am a B.Tech Artificial Intelligence and Data Science undergraduate building <strong className="font-semibold text-[#121212] dark:text-white">Python backend APIs</strong>, multi-step LLM agent pipelines, and tested automation workflows. My projects focus on AI agents, intelligent automation, computer vision, predictive analytics, and reliable software systems.
+            I am a B.Tech Artificial Intelligence and Data Science undergraduate building Python backend APIs, multi-step LLM agent pipelines, and tested automation workflows. My projects focus on AI agents, intelligent automation, computer vision, predictive analytics, and reliable software systems.
           </p>
 
           {/* Action Buttons */}

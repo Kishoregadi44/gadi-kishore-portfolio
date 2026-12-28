@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useState, type KeyboardEvent } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 
 interface DomainItem {
@@ -10,7 +10,15 @@ interface DomainItem {
 }
 
 export function DomainsSection() {
-  const [activeIdx, setActiveIdx] = useState<number | null>(0);
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setActiveIdx(activeIdx === idx ? null : idx);
+    }
+  };
 
   const domains: DomainItem[] = [
     {
@@ -108,33 +116,49 @@ export function DomainsSection() {
           </p>
         </div>
 
-        {/* Accordion List */}
-        <div className="divide-y divide-white/10">
+        {/* Editorial Hover / Click Accordion List */}
+        <div
+          onMouseLeave={() => setActiveIdx(null)}
+          className="divide-y divide-white/10"
+        >
           {domains.map((item, idx) => {
             const isOpen = activeIdx === idx;
+            const isDimmed = activeIdx !== null && !isOpen;
             return (
-              <div key={item.num} className="py-6 transition-colors">
+              <div
+                key={item.num}
+                onMouseEnter={() => setActiveIdx(idx)}
+                onMouseLeave={() => setActiveIdx(null)}
+                className={`py-6 transition-opacity duration-300 ${isDimmed ? "opacity-55" : "opacity-100"}`}
+              >
                 <button
+                  type="button"
                   onClick={() => setActiveIdx(isOpen ? null : idx)}
-                  className="w-full grid grid-cols-[60px_1fr_auto] sm:grid-cols-[110px_1fr_auto] items-baseline text-left gap-4 cursor-pointer group py-2"
+                  onKeyDown={(e) => handleKeyDown(e, idx)}
+                  aria-expanded={isOpen}
+                  className="w-full grid grid-cols-[60px_1fr_auto] sm:grid-cols-[110px_1fr_auto] items-baseline text-left gap-4 cursor-pointer group py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E10600] rounded"
                 >
                   <span
                     className={`font-display text-3xl sm:text-5xl transition-colors ${
-                      isOpen ? "text-[#E10600]" : "text-white/40 group-hover:text-white"
+                      isOpen ? "text-[#E10600]" : "text-white/40 group-hover:text-[#E10600]"
                     }`}
                   >
                     {item.num}
                   </span>
-                  <span className="font-display text-2xl sm:text-4xl lg:text-5xl tracking-wide uppercase text-white group-hover:text-[#E10600] transition-colors">
+                  <span
+                    className={`font-display text-2xl sm:text-4xl lg:text-5xl tracking-wide uppercase transition-colors ${
+                      isOpen ? "text-[#E10600]" : "text-white group-hover:text-[#E10600]"
+                    }`}
+                  >
                     {item.title}
                   </span>
                   <motion.div
                     animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.25 }}
+                    transition={{ duration: prefersReducedMotion ? 0.1 : 0.25 }}
                     className={`p-2 rounded-full border transition-colors ${
                       isOpen
                         ? "border-[#E10600] text-[#E10600] bg-[#E10600]/10"
-                        : "border-white/20 text-white/50 group-hover:border-white group-hover:text-white"
+                        : "border-white/20 text-white/50 group-hover:border-[#E10600] group-hover:text-[#E10600]"
                     }`}
                   >
                     <ArrowUpRight className="w-5 h-5" />
@@ -148,22 +172,21 @@ export function DomainsSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: prefersReducedMotion ? 0.12 : 0.35, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden pl-[60px] sm:pl-[110px] pt-4"
                     >
-                      <p className="text-white/70 text-sm sm:text-base max-w-2xl leading-relaxed mb-6 font-normal">
+                      <p className="text-white/75 text-sm sm:text-base max-w-2xl leading-relaxed mb-5 font-normal">
                         {item.desc}
                       </p>
 
-                      <div className="flex flex-wrap gap-2 pb-3">
-                        {item.skills.map((skill) => (
-                          <motion.span
-                            key={skill}
-                            whileHover={{ scale: 1.05, y: -1 }}
-                            className="font-mono text-xs px-3 py-1.5 rounded bg-[#1F1F1F] border border-[#333333] text-white/90 cursor-default"
-                          >
-                            {skill}
-                          </motion.span>
+                      <div className="flex flex-wrap gap-x-4 gap-y-2 pb-3 font-mono text-xs sm:text-sm text-white/90">
+                        {item.skills.map((skill, sIdx) => (
+                          <span key={skill} className="inline-flex items-center gap-4">
+                            <span>{skill}</span>
+                            {sIdx < item.skills.length - 1 && (
+                              <span className="text-white/25" aria-hidden="true">•</span>
+                            )}
+                          </span>
                         ))}
                       </div>
                     </motion.div>
