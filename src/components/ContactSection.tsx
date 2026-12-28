@@ -83,8 +83,11 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-[#121212] dark:bg-[#0E0E0E] text-[#F4F4F2] scroll-mt-12 rounded-3xl my-8 px-6 sm:px-12 border border-[#262626] dark:border-white/10">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="contact"
+      className="w-full py-24 sm:py-28 bg-[#121212] dark:bg-[#0E0E0E] text-[#F4F4F2] scroll-mt-12 border-t border-b border-white/10"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         <div className="text-center mb-16">
           <span className="inline-block font-mono text-xs tracking-widest text-[#999999] uppercase mb-4">
             LET'S CONNECT

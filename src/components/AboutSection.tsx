@@ -28,16 +28,20 @@ export function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-20 scroll-mt-20">
+    <section
+      id="about"
+      className="w-full bg-[#111111] dark:bg-[#0E0E0E] text-white py-24 sm:py-28 scroll-mt-20 border-t border-b border-white/10 relative overflow-hidden"
+    >
+      {/* Subtle Ambient Radial Glow */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#E10600]/8 rounded-full blur-3xl pointer-events-none" />
+
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="rounded-2xl border border-[rgba(18,18,18,0.14)] dark:border-[#262626] bg-[#111111] text-white p-6 sm:p-10 md:p-14 shadow-2xl relative overflow-hidden"
+        className="max-w-[1240px] mx-auto px-5 sm:px-8 relative z-10"
       >
-        {/* Subtle Ambient Radial Glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E10600]/8 rounded-full blur-3xl pointer-events-none" />
 
         {/* Profile Split: ProfileCard on Left, Bio on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-12">

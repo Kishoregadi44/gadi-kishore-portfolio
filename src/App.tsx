@@ -39,31 +39,41 @@ export default function App() {
         {/* Pinned Floating Navigation */}
         <Navbar />
 
-        {/* Core Container */}
-        <main className="max-w-[1240px] mx-auto px-5 sm:px-8">
+        {/* Main Full-Width Layout */}
+        <main className="w-full">
           {/* Hero Section with MagicUI Globe on the right */}
-          <HeroSection />
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+            <HeroSection />
+          </div>
 
-          {/* About Profile Bento Section */}
+          {/* Full-Width About Profile Section */}
           <AboutSection />
 
-          {/* Capabilities & Domains Section */}
+          {/* Full-Width Capabilities & Domains Section */}
           <DomainsSection />
 
           {/* Real Featured Projects */}
-          <ProjectsSection />
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+            <ProjectsSection />
+          </div>
 
           {/* Screen-Filling Hackathons */}
-          <HackathonsSection />
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+            <HackathonsSection />
+          </div>
 
           {/* Industry Certifications */}
-          <CertificationsSection />
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+            <CertificationsSection />
+          </div>
 
-          {/* High-Impact Contact & Socials with MagicUI Dock */}
+          {/* Full-Width Contact & Socials with MagicUI Dock */}
           <ContactSection />
 
           {/* Minimalist Footer */}
-          <Footer />
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+            <Footer />
+          </div>
         </main>
       </motion.div>
     </div>

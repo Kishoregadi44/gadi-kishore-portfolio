@@ -88,8 +88,11 @@ export function DomainsSection() {
   ];
 
   return (
-    <section id="domains" className="py-24 bg-[#121212] dark:bg-[#0E0E0E] text-[#F4F4F2] scroll-mt-12 rounded-3xl my-8 px-6 sm:px-12 border border-[#262626] dark:border-white/10">
-      <div className="max-w-6xl mx-auto">
+    <section
+      id="domains"
+      className="w-full py-24 sm:py-28 bg-[#121212] dark:bg-[#0E0E0E] text-[#F4F4F2] scroll-mt-12 border-b border-white/10"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end pb-8 mb-8 border-b border-white/10 gap-6">
           <div>
