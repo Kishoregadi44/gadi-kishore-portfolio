@@ -1,43 +1,38 @@
-# Gadi Kishore - Aspiring AI Engineer
+# Gadi Kishore — AI / GenAI Engineer Intern Portfolio
 
-Personal portfolio for Gadi Kishore, an aspiring AI Engineer focused on Python, AI agents, intelligent automation, machine learning, computer vision, predictive analytics, and data-driven applications.
+Personal portfolio for **Gadi Kishore**, a B.Tech Artificial Intelligence and Data Science undergraduate (2024–2028) targeting **AI / GenAI Engineer Intern** roles. Focused on Python backend APIs, multi-step LLM agent pipelines, intelligent automation workflows, computer vision systems, and data-driven applications.
 
-**Live portfolio:** [gadi-kishore-portfolio.vercel.app](https://gadi-kishore-portfolio.vercel.app)
+**Live portfolio:** [https://gadi-kishore-portfolio.vercel.app/](https://gadi-kishore-portfolio.vercel.app/)
 
 ## Featured projects
 
-1. **Personal AI Agent** - Intelligent job application automation with guarded workflows, evidence-linked summaries, structured validation, Telegram approvals, and deterministic matching.
-2. **Retinal AI** - MobileNetV2-based retinal risk classification with Flask/Firebase inference and explicitly scoped reconstructed-validation metrics.
-3. **GridPulse** - Formula 1 race intelligence with historical data, statistical forecasting, ETL, telemetry comparisons, replay, radio, pit-stop analytics, and circuit visualization.
-4. **MediTwin** - Interactive 3D ambulance digital twin for synthetic emergency-monitoring and workflow simulation.
+1. **Personal AI Agent** ([GitHub](https://github.com/Kishoregadi44/Personal-AI-Agent)) — Intelligent job-application automation platform combining multi-provider LLM workflows (Gemini API, OpenRouter), evidence-linked summarization, structured output validation, deterministic matching, Telegram approvals, and guarded Greenhouse/Lever workflows. *(No public live demo; repository may currently be private.)*
+2. **Retinal AI** ([GitHub](https://github.com/Kishoregadi44/Retinal-AI)) — MobileNetV2-based four-class retinal fundus image classification with Flask/Firebase inference and explicitly scoped reconstructed-validation metrics.
+3. **Job Radar** ([GitHub](https://github.com/Kishoregadi44/job-radar)) — Scheduled Python internship discovery pipeline polling LinkedIn, Himalayas, Remotive, and Arbeitnow with filtering, deduplication, GitHub Actions scheduling, Pytest validation, and Telegram alerts. *(Runs via GitHub Actions & Telegram; no public web demo.)*
+4. **GridPulse** ([GitHub](https://github.com/Kishoregadi44/Grid-Pulse) · [Live Demo](https://f1.gridpulse.workers.dev/)) — Formula 1 race-intelligence platform with historical data engineering (1.02M+ records), statistical forecasting, telemetry comparisons, race replay, team radio, pit-stop analytics, and circuit visualization.
+5. **MediTwin** ([GitHub](https://github.com/Kishoregadi44/MEDITWIN) · [Live Demo](https://meditwin-1-6vp5.onrender.com/)) — Interactive 3D ambulance digital twin for synthetic patient-monitoring scenarios and emergency workflows.
 
-## Portfolio features
+## Certifications
 
-- Responsive React portfolio with light/dark theme support and preserved motion design.
-- Animated preloader, interactive globe, motion transitions, and expandable project details.
-- Technical skills grouped into Languages, Frameworks & Runtime, Core Concepts, and Tools & Platforms.
-- Five listed certifications.
-- Guarded one-page resume download at `public/resume/Gadi_Kishore_Resume.pdf`.
-- Optional EmailJS contact workflow when its environment variables are supplied.
+- **CS50’s Introduction to Programming with Python** — Harvard University
+- **AI-ML Virtual Internship** — AICTE & EduSkills
+- **Python 101 for Data Science** — IBM Cognitive Class
+- **Technology Job Simulation** — Deloitte Forage
 
-## Technology stack
+## Technical stack (Portfolio)
 
-- React 19, TypeScript, and Vite
-- Tailwind CSS, Motion, Lucide React, and Cobe
-- EmailJS browser client for the optional contact workflow
+- React 19, TypeScript, Vite
+- Tailwind CSS, Motion, Lucide React, Cobe
+- EmailJS browser client (optional contact workflow)
 
 ## Local development
-
-Prerequisites: Node.js and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-The development server runs at `http://localhost:3000/`.
-
-Run validation and a production build with:
+Run type-check/lint and production build:
 
 ```bash
 npm run lint
@@ -45,17 +40,9 @@ npm run build
 npm run preview
 ```
 
-The production output is generated in `dist/`.
-
-## Environment and deployment
-
-Copy `.env.example` to a local environment file only when configuring optional integrations. Never commit `.env`, `.env.local`, API keys, EmailJS credentials, or other private values.
-
-No deployment manifest or CI workflow is committed in this repository. For a static host, deploy the output of `npm run build` from `dist/` after confirming the hosting target. No new deployment is configured by this repository update.
-
 ## Links
 
-- Portfolio: https://gadi-kishore-portfolio.vercel.app
+- Portfolio: https://gadi-kishore-portfolio.vercel.app/
 - GitHub: https://github.com/Kishoregadi44
 - LinkedIn: https://www.linkedin.com/in/kishore-gadi-688a74384/
-
+- Email: gadikishore44@gmail.com

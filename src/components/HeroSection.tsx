@@ -20,23 +20,23 @@ export function HeroSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]"></span>
               </span>
-              ASPIRING AI ENGINEER
+              OPEN TO AI / GENAI INTERNSHIPS
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] tracking-wider text-black/60 dark:text-white/60 uppercase">
               <Sparkles className="w-3 h-3 text-[#E10600]" />
-              PYTHON | AI AGENTS & AUTOMATION
+              PYTHON | FASTAPI | LLM AGENTS
             </span>
           </div>
 
           {/* Large Hero Title */}
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[88px] leading-[0.92] tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2] mb-7">
-            ASPIRING AI ENGINEER.<br />
-            PYTHON.<br />
-            AI AGENTS & AUTOMATION.
+            GADI KISHORE.<br />
+            AI / GENAI ENGINEER<br />
+            INTERN CANDIDATE.
           </h1>
 
           <p className="text-lg sm:text-xl text-[#333333] dark:text-[#B3B3B3] leading-relaxed max-w-xl mb-9 font-normal">
-            I'm <strong className="font-semibold text-[#121212] dark:text-white">Gadi Kishore</strong>, an aspiring AI Engineer with foundations in Python, data structures, and machine learning. I build AI agents, intelligent automation, predictive analytics, and computer vision projects with an emphasis on project design and technical problem-solving.
+            I am a B.Tech Artificial Intelligence and Data Science undergraduate building <strong className="font-semibold text-[#121212] dark:text-white">Python backend APIs</strong>, multi-step LLM agent pipelines, and tested automation workflows. My projects focus on AI agents, intelligent automation, computer vision, predictive analytics, and reliable software systems.
           </p>
 
           {/* Action Buttons */}

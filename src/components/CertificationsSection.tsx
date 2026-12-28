@@ -4,8 +4,21 @@ import { CheckCircle2 } from "lucide-react";
 export function CertificationsSection() {
   const certs = [
     {
-      issuer: "AICTE • EDUSKILLS",
-      tag: "INTERNSHIP",
+      issuer: "HARVARD UNIVERSITY",
+      tag: "PYTHON PROGRAMMING",
+      tagColor: "text-[#A51C30]",
+      title: "CS50’S INTRODUCTION TO PROGRAMMING WITH PYTHON",
+      desc: "Harvard University’s programming course covering Python fundamentals, functions, exceptions, file I/O, regular expressions, object-oriented programming, and testing.",
+      logo: (
+        <div className="font-display text-3xl sm:text-4xl tracking-wide text-[#A51C30] text-center">
+          CS50P
+          <span className="block text-sm text-[#555555] dark:text-[#A0A0A0] tracking-widest mt-1">HARVARD UNIVERSITY</span>
+        </div>
+      ),
+    },
+    {
+      issuer: "AICTE & EDUSKILLS",
+      tag: "AI / MACHINE LEARNING",
       tagColor: "text-[#E10600]",
       title: "AI-ML VIRTUAL INTERNSHIP",
       desc: "AI and machine learning virtual internship completed through the AICTE and EduSkills program.",
@@ -17,11 +30,11 @@ export function CertificationsSection() {
       ),
     },
     {
-      issuer: "COGNITIVE CLASS • IBM",
+      issuer: "IBM COGNITIVE CLASS",
       tag: "DATA SCIENCE",
       tagColor: "text-[#2563EB]",
       title: "PYTHON 101 FOR DATA SCIENCE",
-      desc: "Certified by IBM Developer Skills Network for pandas, numpy, and ML data structures.",
+      desc: "Python and data-science foundations covering programming, numerical data handling, pandas, NumPy, and introductory machine-learning workflows.",
       logo: (
         <svg className="h-10 sm:h-12 w-auto max-w-[180px]" viewBox="0 0 1075 401" fill="#1F70C1" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="286" height="31"/>
@@ -52,43 +65,14 @@ export function CertificationsSection() {
       ),
     },
     {
-      issuer: "DELOITTE • FORAGE",
-      tag: "ENTERPRISE",
+      issuer: "DELOITTE FORAGE",
+      tag: "ENTERPRISE ENGINEERING",
       tagColor: "text-[#16A34A]",
       title: "TECHNOLOGY JOB SIMULATION",
-      desc: "Practical enterprise engineering covering structured coding standards, logic, and testing.",
+      desc: "Practical technology job simulation involving structured problem-solving, coding standards, logic, and software engineering tasks.",
       logo: (
         <div className="font-body font-extrabold text-3xl sm:text-4xl tracking-tight text-[#111111] dark:text-white">
           Deloitte<span className="text-[#86BC25] text-4xl sm:text-5xl">.</span>
-        </div>
-      ),
-    },
-    {
-      issuer: "CISCO NETWORKING ACADEMY",
-      tag: "SYSTEMS",
-      tagColor: "text-[#0284C7]",
-      title: "PYTHON ESSENTIALS 1",
-      desc: "Python fundamentals credential from Cisco Networking Academy.",
-      logo: (
-        <div className="font-body font-black text-3xl sm:text-4xl tracking-widest text-[#049FD9]">
-          CISCO
-        </div>
-      ),
-    },
-    {
-      issuer: "HACKERRANK",
-      tag: "ALGORITHMS",
-      tagColor: "text-[#16A34A]",
-      title: "PYTHON (BASIC) SKILL CERTIFIED",
-      desc: "Standardized problem-solving assessment verifying syntax, logic, and algorithmic performance.",
-      logo: (
-        <div className="flex items-center gap-2">
-          <div className="bg-[#00EA64] text-[#111] font-display text-2xl w-9 h-9 rounded flex items-center justify-center font-bold">
-            H
-          </div>
-          <span className="font-display text-2xl sm:text-3xl tracking-wider text-[#111] dark:text-white">
-            HACKERRANK
-          </span>
         </div>
       ),
     },
@@ -108,12 +92,12 @@ export function CertificationsSection() {
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-[#666666] dark:text-[#A0A0A0] leading-relaxed">
-            Five foundational credentials spanning AI/ML, Python, enterprise development, and programming fundamentals.
+            Selected credentials spanning Python programming, AI/ML, data science, and software engineering.
           </p>
         </div>
 
         {/* 2x2 Cert Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {certs.map((cert, idx) => (
             <motion.div
               key={cert.title}

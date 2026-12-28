@@ -6,24 +6,24 @@ export function AboutSection() {
 
   const cards = [
     {
-      icon: <Gauge className="w-5 h-5 text-[#E10600]" />,
-      title: "F1 & TELEMETRY SYSTEMS",
-      desc: "Passionate about motorsport engineering, live timing dashboards, lap comparison visualizers, and race telemetry models.",
+      icon: <Zap className="w-5 h-5 text-[#E10600]" />,
+      title: "AI AGENTS & AUTOMATION",
+      desc: "Building multi-step LLM workflows, structured output pipelines, approval systems, and intelligent automation.",
     },
     {
-      icon: <Palette className="w-5 h-5 text-[#38BDF8]" />,
-      title: "SKETCHING & DESIGN",
-      desc: "Passionate about sketching, visual layout design, wireframing interfaces, and translating creative concepts into interactive web apps.",
+      icon: <Cpu className="w-5 h-5 text-[#38BDF8]" />,
+      title: "PYTHON BACKEND SYSTEMS",
+      desc: "Developing FastAPI and Flask APIs connected to databases, external services, background workers, and automation tools.",
     },
     {
-      icon: <Cpu className="w-5 h-5 text-[#A855F7]" />,
-      title: "AI & MACHINE LEARNING",
-      desc: "Exploring deep learning pipelines, CNN diagnostic systems, and Python algorithms validated by IBM and Google.",
+      icon: <Palette className="w-5 h-5 text-[#A855F7]" />,
+      title: "COMPUTER VISION & ML",
+      desc: "Exploring transfer learning, image preprocessing, model evaluation, and deployable inference applications.",
     },
     {
-      icon: <Zap className="w-5 h-5 text-[#EAB308]" />,
-      title: "HACKATHON MINDSET",
-      desc: "Active competitor in national and international tech challenges including Google Build with AI and IBM Bob.",
+      icon: <Gauge className="w-5 h-5 text-[#EAB308]" />,
+      title: "DATA & PREDICTIVE ANALYTICS",
+      desc: "Building ETL pipelines, statistical forecasting systems, telemetry analytics, and interactive data applications.",
     },
   ];
 
@@ -144,7 +144,7 @@ export function AboutSection() {
               </span>
               <span className="font-mono text-[11px] text-white/50 uppercase tracking-wider flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-[#E10600]" />
-                ASPIRING AI ENGINEER
+                AI / GENAI ENGINEER INTERN CANDIDATE
               </span>
             </div>
 
@@ -157,23 +157,20 @@ export function AboutSection() {
               <strong className="text-white font-medium">
                 B.Tech in Artificial Intelligence and Data Science
               </strong>{" "}
-              at Vignan's Institute of Information Technology (2024–2028), based in Visakhapatnam, India. My current SGPA is 7.5.
+              at Vignan’s Institute of Information Technology from 2024 to 2028, based in Visakhapatnam, India. My current SGPA is 7.5.
             </p>
 
             <p className="text-[#999999] text-sm sm:text-base leading-relaxed mb-6">
-              My work explores AI agents, intelligent automation, predictive analytics, and computer vision. Beyond core programming, I am an avid{" "}
-              <strong className="text-white font-medium">Formula 1 enthusiast</strong>{" "}
-              with a deep interest in motorsport telemetry, race strategy analytics, and timing visualizers. I pair technical engineering with a passion for{" "}
-              <strong className="text-white font-medium">creative sketching</strong>, translating pencil-and-paper concepts into high-precision, interactive software systems.
+              My work focuses on Python backend systems, LLM agents, intelligent automation, computer vision, predictive analytics, and tested software workflows. I enjoy designing systems that connect models, APIs, databases, automation tools, and user-facing applications. Outside of engineering, I follow Formula 1 and enjoy sketching.
             </p>
 
             {/* Quick Stats Badges */}
             <div className="flex flex-wrap gap-3 pt-2">
               <div className="px-3 py-1.5 rounded-lg bg-[#181818] border border-[#2a2a2a] text-xs font-mono text-white/80">
-                <span className="text-[#38BDF8] font-bold">FOCUS:</span> AI/ML & F1 Telemetry
+                <span className="text-[#38BDF8] font-bold">FOCUS:</span> AI / GENAI ENGINEERING
               </div>
               <div className="px-3 py-1.5 rounded-lg bg-[#181818] border border-[#2a2a2a] text-xs font-mono text-white/80">
-                <span className="text-[#16A34A] font-bold">STATUS:</span> Open for Opportunities
+                <span className="text-[#16A34A] font-bold">STATUS:</span> OPEN TO INTERNSHIPS
               </div>
             </div>
           </div>

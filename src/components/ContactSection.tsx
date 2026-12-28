@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { Mail, MapPin, Check, Send, Linkedin, Github, Instagram, AlertCircle } from "lucide-react";
+import { Mail, MapPin, Check, Send, Linkedin, Github, Globe, AlertCircle } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import { Dock, DockIcon } from "./magicui/dock";
 
@@ -166,12 +166,12 @@ export function ContactSection() {
                       <Github className="w-4 h-4" />
                     </DockIcon>
                     <DockIcon
-                      href="https://www.instagram.com/gadikishore286?stkn=MWN2Y2F0N3ZmYnBuZA=="
+                      href="https://gadi-kishore-portfolio.vercel.app/"
                       target="_blank"
-                      label="Instagram"
-                      className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#E1306C] hover:text-white dark:hover:bg-[#E1306C] transition-colors"
+                      label="Portfolio"
+                      className="bg-white dark:bg-[#2C2C2C] text-[#121212] dark:text-white hover:bg-[#121212] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
                     >
-                      <Instagram className="w-4 h-4" />
+                      <Globe className="w-4 h-4" />
                     </DockIcon>
                     <DockIcon
                       href="mailto:gadikishore44@gmail.com"

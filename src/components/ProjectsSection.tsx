@@ -16,6 +16,7 @@ interface Project {
   contribution: string;
   limitations: string;
   link?: string;
+  demoLink?: string;
 }
 
 interface ProjectRowItemProps {
@@ -242,20 +243,36 @@ function ProjectRowItem({
               </p>
             </div>
 
-            {project.link ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                className="md:col-span-2 inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-md bg-[#121212] dark:bg-[#F4F4F2] text-white dark:text-[#121212] font-display tracking-wider text-sm hover:bg-[#FF5A1F] dark:hover:bg-[#FF5A1F] dark:hover:text-white transition-colors duration-200"
-              >
-                <span>OPEN REPOSITORY</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+            {project.link || project.demoLink ? (
+              <div className="md:col-span-2 flex flex-wrap gap-3">
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-md bg-[#121212] dark:bg-[#F4F4F2] text-white dark:text-[#121212] font-display tracking-wider text-sm hover:bg-[#FF5A1F] dark:hover:bg-[#FF5A1F] dark:hover:text-white transition-colors duration-200"
+                  >
+                    <span>OPEN REPOSITORY</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+                {project.demoLink && (
+                  <a
+                    href={project.demoLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 py-2 px-3.5 rounded-md border border-[#121212] dark:border-white/25 text-[#121212] dark:text-[#F4F4F2] font-display tracking-wider text-sm hover:bg-[#FF5A1F] hover:border-[#FF5A1F] hover:text-white dark:hover:bg-[#FF5A1F] dark:hover:border-[#FF5A1F] dark:hover:text-white transition-colors duration-200"
+                  >
+                    <span>LIVE DEMO</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
             ) : (
               <p className="md:col-span-2 text-center font-mono text-[11px] uppercase tracking-wider text-[#777777] dark:text-[#999999]">
-                Repository link not publicly verified
+                Repository currently private
               </p>
             )}
           </div>
@@ -273,91 +290,123 @@ export function ProjectsSection() {
       num: "01",
       title: "PERSONAL AI AGENT",
       tag: "AI AUTOMATION • JOB APPLICATIONS",
-      desc: "An intelligent automation platform combining evidence-linked LLM summarization, deterministic job matching, and approval-gated job application workflows through Telegram.",
-      tech: ["Python", "FastAPI", "Gemini API", "OpenRouter", "Supabase"],
-      primaryStack: ["PostgreSQL", "Telegram Bot API", "Pytest", "2 LLM Providers"],
+      desc: "An intelligent job-application automation platform combining multi-provider LLM workflows, evidence-linked summarization, deterministic resume-to-job matching, eligibility scoring, resume management, Telegram approvals, and guarded ATS submission workflows.",
+      tech: ["Python", "FastAPI", "Gemini API", "OpenRouter", "PostgreSQL"],
+      primaryStack: ["PostgreSQL", "Supabase", "Telegram Bot API", "Pytest", "2 LLM Providers"],
       architecture: "Guarded AI Automation Platform",
       features: [
-        "Gemini and OpenRouter provider integrations",
-        "Evidence-linked summaries and structured output validation",
-        "Deterministic matching, discovery, and eligibility scoring",
-        "Private PDF resume management with approval-gated Telegram workflows",
-        "Guarded Greenhouse and Lever workflows with idempotency and duplicate prevention",
+        "Two LLM provider integrations using Gemini and OpenRouter",
+        "Evidence-linked summarization and strict structured-output validation",
+        "Deterministic resume-to-job matching, job discovery, and eligibility scoring",
+        "PDF resume management and approval-gated Telegram workflows",
+        "Guarded Greenhouse and Lever submission workflows with idempotency and duplicate prevention",
       ],
-      metrics: ["1,073 passing automated tests", "15 database tables", "2 LLM provider integrations"],
-      contribution: "Project design, feature planning, and development direction.",
-      limitations: "No production deployment, real-world automated submissions, or LLM-based job matching is claimed.",
+      metrics: [
+        "1,073 automated Pytest tests",
+        "15-table PostgreSQL database",
+        "2 LLM provider integrations",
+      ],
+      contribution: "Project design, backend architecture, workflow engineering, and testing.",
+      limitations: "Repository is currently private with no public live demo. No production deployment, real-world automated submissions, or verified LLM-based matching is claimed.",
     },
     {
       num: "02",
       title: "RETINAL AI",
-      tag: "COMPUTER VISION • RETINAL RISK",
-      desc: "A computer vision project exploring transfer learning for retinal fundus image classification using MobileNetV2 and a web-based inference interface.",
+      tag: "COMPUTER VISION • RETINAL RISK CLASSIFICATION",
+      desc: "A computer vision project using transfer learning with MobileNetV2 to classify retinal fundus images and provide model inference through a Flask/Firebase application.",
       tech: ["Python", "TensorFlow", "Keras", "MobileNetV2", "OpenCV"],
       primaryStack: ["Flask", "Firebase", "scikit-learn", "224×224 Inputs", "80:20 Split"],
       architecture: "Retinal Risk Classification Interface",
       features: [
-        "Four-class image classification with MobileNetV2 transfer learning",
-        "Image preprocessing and augmentation",
+        "Four-class retinal image classification with MobileNetV2 transfer learning",
+        "224×224 image preprocessing and data augmentation",
         "50% dropout regularization",
-        "Flask inference interface with Firebase integration",
+        "Flask inference API with Firebase integration",
       ],
       metrics: [
         "2.42M model parameters and 2,750 retinal images",
-        "71.64% reconstructed validation accuracy; 0.572 Macro F1",
+        "71.64% accuracy and 0.572 Macro F1",
         "550-image reconstructed validation subset",
         "11.38 MB model; 176.05 ms median and 215.97 ms P95 local CPU latency",
       ],
-      contribution: "Model workflow design, preprocessing, evaluation, and web inference integration.",
-      limitations: "Metrics use a reconstructed validation subset, not an independent test dataset. This is not clinically validated and is not presented as a medical diagnostic system.",
+      contribution: "Model workflow design, preprocessing, evaluation, and Flask/Firebase inference integration.",
+      limitations: "This project uses a reconstructed validation subset and is not clinically validated or presented as a medical diagnostic system.",
       link: "https://github.com/Kishoregadi44/Retinal-AI",
     },
     {
       num: "03",
-      title: "GRIDPULSE",
-      tag: "F1 RACE INTELLIGENCE • PREDICTIVE ANALYTICS",
-      desc: "A Formula 1 analytics platform combining historical racing datasets, statistical race forecasting, telemetry visualization, and interactive race intelligence.",
-      tech: ["Python", "SQLite", "React", "TypeScript", "Recharts"],
-      primaryStack: ["TanStack Start", "Python ETL", "SQLite", "MapLibre GL", "15 Tables"],
-      architecture: "Race Intelligence Data Platform",
+      title: "JOB RADAR",
+      tag: "JOB AUTOMATION • CI/CD • TELEGRAM ALERTS",
+      desc: "A scheduled Python job-discovery pipeline that polls multiple job sources, filters entry-level AI/ML, Data Science, and Software Engineering internships, removes duplicates, and sends clean alerts through Telegram.",
+      tech: ["Python", "GitHub Actions", "Telegram Bot API", "BeautifulSoup", "Pytest"],
+      primaryStack: ["GitHub Actions", "Telegram Bot API", "BeautifulSoup", "Pytest", "HTTP APIs"],
+      architecture: "Scheduled Internship Alert Pipeline",
       features: [
-        "Historical race analytics and statistical winner, podium, finishing-position, and championship forecasts",
-        "Telemetry comparisons and race replay",
-        "Team radio and pit-stop analytics",
-        "Interactive circuit visualization with a Python ETL pipeline",
+        "Polls LinkedIn, Himalayas, Remotive, and Arbeitnow",
+        "AI/ML, Data Science, Software Engineering, India, and remote filters",
+        "Senior-role exclusion, US-only rejection, and noisy-company blocklist",
+        "Normalized URL and company-title deduplication with HTTP 429 handling",
+        "Per-source telemetry, persisted seen-job state, Telegram alerts, and CI-gated Pytest validation",
       ],
       metrics: [
-        "77 seasons and over 1.02M database records",
-        "875,093 lap-time records across 15 database tables",
-        "1,149 races and 27,238 results across 23 forecast rounds",
-        "Approximately 79,800 rows/sec local ETL benchmark; 19 passing backend tests",
+        "23 raw LinkedIn matches reduced to 6 clean alerts",
+        "11 blocked listings and 3 duplicate listings",
+        "5 focused Pytest tests passing",
+        "Automated GitHub Actions schedule",
       ],
-      contribution: "Platform design, data pipeline direction, analytics requirements, and feature planning.",
-      limitations: "The engine is statistical, not a trained ML model. No verified live streaming, independent prediction accuracy, or production deployment is claimed.",
+      contribution: "Pipeline design, scraping and filtering logic, deduplication, telemetry, and CI testing.",
+      limitations: "Runs through GitHub Actions and Telegram rather than a public website; no public live demo is listed.",
+      link: "https://github.com/Kishoregadi44/job-radar",
     },
     {
       num: "04",
+      title: "GRIDPULSE",
+      tag: "F1 RACE INTELLIGENCE • DATA ENGINEERING",
+      desc: "A Formula 1 race-intelligence platform combining historical data engineering, statistical forecasting, telemetry comparisons, race replay, pit-stop analytics, and interactive circuit visualization.",
+      tech: ["Python", "SQLite", "React", "TypeScript", "Recharts"],
+      primaryStack: ["TanStack Start", "Python ETL", "SQLite", "MapLibre GL", "REST API"],
+      architecture: "Race Intelligence Data Platform",
+      features: [
+        "Historical race analytics, race and championship forecasts, and driver/constructor analytics",
+        "Telemetry comparisons and timestamp-driven race replay",
+        "Team radio analytics, pit-stop analysis, and interactive circuit maps",
+        "Python ETL pipeline and REST API backend",
+      ],
+      metrics: [
+        "77 seasons and 1.02M+ database records",
+        "1,149 historical races and 27,238 race results across 23 forecast rounds",
+        "15-table SQLite database",
+        "Approximately 79,800 rows/sec local ETL benchmark; 19 passing backend tests",
+      ],
+      contribution: "Platform design, ETL pipeline, analytics requirements, and feature integration.",
+      limitations: "The forecasting engine is statistical rather than a trained machine-learning model. No verified prediction accuracy or live streaming is claimed.",
+      link: "https://github.com/Kishoregadi44/Grid-Pulse",
+      demoLink: "https://f1.gridpulse.workers.dev/",
+    },
+    {
+      num: "05",
       title: "MEDITWIN",
       tag: "3D SIMULATION • DIGITAL TWIN",
-      desc: "An interactive 3D ambulance digital twin designed to simulate emergency patient monitoring, medical equipment interactions, and ambulance workflows.",
+      desc: "An interactive 3D ambulance digital twin for synthetic patient-monitoring scenarios, emergency workflows, medical-equipment interaction, and synchronized visualization.",
       tech: ["JavaScript", "Three.js", "WebGL", "Vite", "Blender"],
       primaryStack: ["Three.js", "WebGL", "HTML5", "CSS3", "Blender"],
       architecture: "Interactive 3D Simulation System",
       features: [
-        "Interactive ambulance environment and virtual medical equipment",
-        "Synthetic patient monitoring and emergency simulation workflows",
-        "Synchronized monitoring displays and physiological waveform visualization",
+        "Interactive ambulance environment with 26 model assets and 8 virtual patient scenarios",
+        "15-stage simulation workflow with 7 synthetic vital-sign categories",
+        "3 physiological waveforms and synchronized monitoring displays",
         "Static batching and redundant-update elimination",
       ],
       metrics: [
         "26 model assets and 8 virtual patient scenarios",
         "15-stage simulation workflow",
-        "7 synthetic vital-sign categories and 3 physiological waveforms",
-        "137.8% higher median FPS and 89.9% lower median frame time in project benchmarks",
+        "137.8% higher median FPS",
+        "89.9% lower median frame time",
       ],
-      contribution: "Original concept, simulation/interface design, technology selection, asset sourcing, feature planning, and development direction; not every component is claimed as independently implemented.",
+      contribution: "Original concept, simulation/interface design, technology selection, asset sourcing, and feature planning.",
       limitations: "This is a synthetic educational simulation, not a clinically validated medical device or real patient-monitoring system.",
       link: "https://github.com/Kishoregadi44/MEDITWIN",
+      demoLink: "https://meditwin-1-6vp5.onrender.com/",
     },
   ];
 

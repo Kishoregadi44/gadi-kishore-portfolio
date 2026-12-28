@@ -36,7 +36,7 @@ export function HackathonsSection() {
                 GOOGLE FOR DEVELOPERS • HACK2SKILL
               </span>
               <span className="bg-[#121212] dark:bg-white/15 text-white font-mono text-[10px] px-2.5 py-1 rounded tracking-wider uppercase">
-                OFFICIAL PROTOTYPE
+                PARTICIPATION
               </span>
             </div>
 
@@ -61,7 +61,7 @@ export function HackathonsSection() {
                 BUILD WITH AI CHALLENGE
               </h3>
               <p className="text-sm text-[#555555] dark:text-[#B0B0B0] leading-relaxed">
-                Certified participation and prototype submission for the global Google Solution Challenge 2026. (ID: 2026H2SO7SCBWAI-PS05980)
+                Participation and prototype submission for the Google Solution Challenge 2026. (ID: 2026H2SO7SCBWAI-PS05980)
               </p>
             </div>
           </motion.div>
@@ -123,7 +123,7 @@ export function HackathonsSection() {
                 IBM BOB HACKATHON
               </h3>
               <p className="text-sm text-[#555555] dark:text-[#B0B0B0] leading-relaxed">
-                Fast-paced international software engineering sprint developing agentic AI solutions powered by IBM enterprise tools.
+                Participation and prototype submission exploring agentic AI workflows.
               </p>
             </div>
           </motion.div>
