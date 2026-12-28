@@ -150,38 +150,38 @@ export function ContactSection() {
                   <Dock
                     magnification={58}
                     distance={110}
-                    className="mx-0 w-fit h-14 bg-[#1B1B1B] border border-white/10 px-2.5"
+                    className="mx-0 w-fit h-14 bg-[#F4F4F2] border border-black/15 dark:bg-[#1B1B1B] dark:border-white/15 px-2.5"
                   >
                     <DockIcon
                       href="https://www.linkedin.com/in/kishore-gadi-688a74384/"
                       target="_blank"
                       label="LinkedIn"
-                      className="bg-[#262626] text-white hover:bg-[#0A66C2] hover:text-white transition-colors"
+                      className="bg-white text-[#121212] border-black/10 dark:bg-[#2C2C2C] dark:text-white dark:border-white/10 hover:bg-[#0A66C2] hover:text-white dark:hover:bg-[#0A66C2] dark:hover:text-white transition-colors"
                     >
-                      <Linkedin className="w-4 h-4" />
+                      <Linkedin className="w-4 h-4" stroke="currentColor" />
                     </DockIcon>
                     <DockIcon
                       href="https://github.com/Kishoregadi44"
                       target="_blank"
                       label="GitHub"
-                      className="bg-[#262626] text-white hover:bg-white hover:text-black transition-colors"
+                      className="bg-white text-[#121212] border-black/10 dark:bg-[#2C2C2C] dark:text-white dark:border-white/10 hover:bg-[#121212] hover:text-white dark:hover:bg-white dark:hover:text-[#121212] transition-colors"
                     >
-                      <Github className="w-4 h-4" />
+                      <Github className="w-4 h-4" stroke="currentColor" />
                     </DockIcon>
                     <DockIcon
                       href="https://gadi-kishore-portfolio.vercel.app/"
                       target="_blank"
                       label="Portfolio"
-                      className="bg-[#262626] text-white hover:bg-white hover:text-black transition-colors"
+                      className="bg-white text-[#121212] border-black/10 dark:bg-[#2C2C2C] dark:text-white dark:border-white/10 hover:bg-[#121212] hover:text-white dark:hover:bg-white dark:hover:text-[#121212] transition-colors"
                     >
-                      <Globe className="w-4 h-4" />
+                      <Globe className="w-4 h-4" stroke="currentColor" />
                     </DockIcon>
                     <DockIcon
                       href="mailto:gadikishore44@gmail.com"
                       label="Email"
-                      className="bg-[#262626] text-white hover:bg-[#E10600] hover:text-white transition-colors"
+                      className="bg-white text-[#121212] border-black/10 dark:bg-[#2C2C2C] dark:text-white dark:border-white/10 hover:bg-[#E10600] hover:text-white dark:hover:bg-[#E10600] dark:hover:text-white transition-colors"
                     >
-                      <Mail className="w-4 h-4" />
+                      <Mail className="w-4 h-4" stroke="currentColor" />
                     </DockIcon>
                   </Dock>
                 </div>

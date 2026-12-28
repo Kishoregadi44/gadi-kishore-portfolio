@@ -39,7 +39,7 @@ export function Dock({
         onMouseMove={(e) => mouseX.set(e.pageX)}
         onMouseLeave={() => mouseX.set(Infinity)}
         className={cn(
-          "mx-auto flex h-14 items-center gap-2.5 rounded-2xl border border-[rgba(18,18,18,0.18)] bg-[rgba(239,239,237,0.88)] px-3 backdrop-blur-xl shadow-xl shadow-black/10 transition-all",
+          "mx-auto flex h-14 items-center gap-2.5 rounded-2xl border border-[rgba(18,18,18,0.18)] bg-[#F4F4F2] dark:bg-[#1B1B1B] dark:border-white/15 px-3 backdrop-blur-xl shadow-xl shadow-black/10 transition-all",
           className
         )}
       >
@@ -98,7 +98,7 @@ export function DockIcon({
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={cn(
-        "relative flex aspect-square cursor-pointer items-center justify-center rounded-xl bg-white/70 text-[#121212] transition-colors hover:bg-white hover:text-black shadow-sm border border-black/8",
+        "relative flex aspect-square cursor-pointer items-center justify-center rounded-xl bg-white text-[#121212] dark:bg-[#2C2C2C] dark:text-white transition-colors hover:bg-white hover:text-black shadow-sm border border-black/10 dark:border-white/10",
         className
       )}
       onClick={onClick}
