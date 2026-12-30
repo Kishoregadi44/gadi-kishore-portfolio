@@ -12,12 +12,17 @@ Personal portfolio for **Gadi Kishore**, a B.Tech Artificial Intelligence and Da
 4. **GridPulse** ([GitHub](https://github.com/Kishoregadi44/Grid-Pulse) · [Live Demo](https://f1.gridpulse.workers.dev/)) — Formula 1 race-intelligence platform with historical data engineering (1.02M+ records), statistical forecasting, telemetry comparisons, race replay, team radio, pit-stop analytics, and circuit visualization.
 5. **MediTwin** ([GitHub](https://github.com/Kishoregadi44/MEDITWIN) · [Live Demo](https://meditwin-1-6vp5.onrender.com/)) — Interactive 3D ambulance digital twin for synthetic patient-monitoring scenarios and emergency workflows.
 
-## Certifications
+## Certificates & Credentials
 
-- **CS50’s Introduction to Programming with Python** — Harvard University
-- **AI-ML Virtual Internship** — AICTE & EduSkills
-- **Python 101 for Data Science** — IBM Cognitive Class
-- **Technology Job Simulation** — Deloitte Forage
+Selected completed certificates and credentials (clearly separated from planned future coursework):
+
+1. **Apply AI at Work Pathway Completion Certificate** — OpenAI Academy *(Credential ID: 205611710; Issued: December 30, 2026; Expires: June 30, 2027)*
+2. **CS50’s Introduction to Programming with Python** — Harvard University *(Course Completion Certificate)*
+3. **AI-ML Virtual Internship** — AICTE & EduSkills *(Internship Completion Certificate)*
+4. **Python 101 for Data Science** — IBM Cognitive Class *(Course Certificate)*
+5. **Technology Job Simulation** — Deloitte Forage *(Job Simulation Completion Certificate)*
+
+> Note: Planned learning-roadmap courses and certifications are intentionally excluded from earned credentials until completed.
 
 ## Technical stack (Portfolio)
 

@@ -18,7 +18,7 @@ export function Footer() {
           HACKATHONS
         </a>
         <a href="#credentials" className="hover:underline">
-          CERTIFICATIONS
+          CERTIFICATES & CREDENTIALS
         </a>
         <a href="#contact" className="hover:underline">
           CONTACT

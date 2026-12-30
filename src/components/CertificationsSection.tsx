@@ -4,9 +4,26 @@ import { CheckCircle2 } from "lucide-react";
 export function CertificationsSection() {
   const certs = [
     {
+      issuer: "OPENAI ACADEMY",
+      tag: "PATHWAY COMPLETION",
+      tagColor: "text-[#10A37F]",
+      credentialType: "PATHWAY COMPLETION CERTIFICATE",
+      title: "APPLY AI AT WORK PATHWAY",
+      desc: "Completed all three Apply AI at Work pathway courses and passed each assessment with a score of 80% or higher.",
+      meta: "Credential ID: 205611710 • Issued: December 30, 2026 • Expires: June 30, 2027",
+      featured: true,
+      logo: (
+        <div className="font-display text-4xl sm:text-5xl tracking-wide text-[#121212] dark:text-white text-center">
+          OPENAI
+          <span className="block text-sm text-[#10A37F] tracking-[0.25em] mt-1">ACADEMY</span>
+        </div>
+      ),
+    },
+    {
       issuer: "HARVARD UNIVERSITY",
-      tag: "PYTHON PROGRAMMING",
+      tag: "COURSE CERTIFICATE",
       tagColor: "text-[#A51C30]",
+      credentialType: "COURSE COMPLETION CERTIFICATE",
       title: "CS50’S INTRODUCTION TO PROGRAMMING WITH PYTHON",
       desc: "Harvard University’s programming course covering Python fundamentals, functions, exceptions, file I/O, regular expressions, object-oriented programming, and testing.",
       logo: (
@@ -18,8 +35,9 @@ export function CertificationsSection() {
     },
     {
       issuer: "AICTE & EDUSKILLS",
-      tag: "AI / MACHINE LEARNING",
+      tag: "INTERNSHIP CERTIFICATE",
       tagColor: "text-[#E10600]",
+      credentialType: "INTERNSHIP COMPLETION CERTIFICATE",
       title: "AI-ML VIRTUAL INTERNSHIP",
       desc: "AI and machine learning virtual internship completed through the AICTE and EduSkills program.",
       logo: (
@@ -31,8 +49,9 @@ export function CertificationsSection() {
     },
     {
       issuer: "IBM COGNITIVE CLASS",
-      tag: "DATA SCIENCE",
+      tag: "COURSE CERTIFICATE",
       tagColor: "text-[#2563EB]",
+      credentialType: "COURSE CERTIFICATE",
       title: "PYTHON 101 FOR DATA SCIENCE",
       desc: "Python and data-science foundations covering programming, numerical data handling, pandas, NumPy, and introductory machine-learning workflows.",
       logo: (
@@ -66,8 +85,9 @@ export function CertificationsSection() {
     },
     {
       issuer: "DELOITTE FORAGE",
-      tag: "ENTERPRISE ENGINEERING",
+      tag: "JOB SIMULATION",
       tagColor: "text-[#16A34A]",
+      credentialType: "JOB SIMULATION COMPLETION CERTIFICATE",
       title: "TECHNOLOGY JOB SIMULATION",
       desc: "Practical technology job simulation involving structured problem-solving, coding standards, logic, and software engineering tasks.",
       logo: (
@@ -85,18 +105,18 @@ export function CertificationsSection() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end pb-8 mb-8 border-b border-[rgba(18,18,18,0.16)] dark:border-white/10 gap-6">
           <div>
             <span className="inline-block font-mono text-[11px] tracking-wider uppercase px-2.5 py-1 rounded border border-[rgba(18,18,18,0.2)] dark:border-white/15 bg-white/60 dark:bg-white/5 text-[#121212] dark:text-[#F4F4F2] mb-3">
-              CERTIFICATIONS
+              CERTIFICATES & CREDENTIALS
             </span>
             <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2]">
-              TOP CERTIFICATIONS
+              CERTIFICATES & CREDENTIALS
             </h2>
           </div>
           <p className="max-w-md text-sm sm:text-base text-[#666666] dark:text-[#A0A0A0] leading-relaxed">
-            Selected credentials spanning Python programming, AI/ML, data science, and software engineering.
+            Selected certificates and credentials spanning AI/GenAI, Python programming, AI/ML, data science, and software engineering.
           </p>
         </div>
 
-        {/* 2x2 Cert Grid */}
+        {/* Credentials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {certs.map((cert, idx) => (
             <motion.div
@@ -106,9 +126,13 @@ export function CertificationsSection() {
               viewport={{ once: true }}
               whileHover={{ y: -4, boxShadow: "8px 8px 0px #121212" }}
               transition={{ duration: 0.3, delay: idx * 0.08 }}
-              className="cert-card-clean bg-white dark:bg-[#151515] border-2 border-[#121212] dark:border-white/20 rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-[6px_6px_0px_#121212] dark:shadow-[6px_6px_0px_rgba(255,255,255,0.08)] min-h-[300px]"
+              className={`cert-card-clean bg-white dark:bg-[#151515] border-2 rounded-xl p-6 sm:p-8 flex flex-col justify-between shadow-[6px_6px_0px_#121212] dark:shadow-[6px_6px_0px_rgba(255,255,255,0.08)] min-h-[300px] ${
+                cert.featured
+                  ? "md:col-span-2 border-[#10A37F] dark:border-[#10A37F]"
+                  : "border-[#121212] dark:border-white/20"
+              }`}
             >
-              <div className="flex items-center justify-between border-b border-[#ECECE8] dark:border-white/10 pb-3.5 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECECE8] dark:border-white/10 pb-3.5 mb-4">
                 <span className="font-mono text-xs uppercase tracking-wider font-semibold text-[#444] dark:text-[#A0A0A0]">
                   {cert.issuer}
                 </span>
@@ -124,7 +148,7 @@ export function CertificationsSection() {
               <div className="border-t border-[#ECECE8] dark:border-white/10 pt-4">
                 <div className="flex items-center gap-1.5 text-xs text-[#16A34A] font-mono mb-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>CERTIFICATION</span>
+                  <span>{cert.credentialType}</span>
                 </div>
                 <h3 className="font-display text-2xl tracking-wide uppercase text-[#121212] dark:text-[#F4F4F2] mb-1">
                   {cert.title}
@@ -132,6 +156,11 @@ export function CertificationsSection() {
                 <p className="text-xs sm:text-sm text-[#666666] dark:text-[#B0B0B0] leading-relaxed">
                   {cert.desc}
                 </p>
+                {cert.meta && (
+                  <p className="mt-2 font-mono text-[11px] text-[#555555] dark:text-[#9CA3AF]">
+                    {cert.meta}
+                  </p>
+                )}
               </div>
             </motion.div>
           ))}

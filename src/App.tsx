@@ -62,7 +62,7 @@ export default function App() {
             <HackathonsSection />
           </div>
 
-          {/* Industry Certifications */}
+          {/* Certificates & Credentials */}
           <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
             <CertificationsSection />
           </div>
