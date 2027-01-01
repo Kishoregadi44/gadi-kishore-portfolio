@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { HeroGadget } from "./gadget/HeroGadget";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 export function HeroSection() {
   return (
@@ -13,21 +13,6 @@ export function HeroSection() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7 flex flex-col justify-center"
         >
-          {/* Status Badge */}
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider uppercase px-3 py-1 rounded-full border border-[rgba(18,18,18,0.2)] dark:border-white/15 bg-white/60 dark:bg-white/5 text-[#121212] dark:text-[#F4F4F2]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16A34A] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16A34A]"></span>
-              </span>
-              OPEN TO AI / GEN AI INTERNSHIPS
-            </span>
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-black/70 dark:text-white/70 uppercase">
-              <Sparkles className="w-3 h-3 text-[#E10600] shrink-0" />
-              <span>PYTHON | FASTAPI | LLM AGENTS</span>
-            </span>
-          </div>
-
           {/* Large Hero Title */}
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[84px] leading-[0.94] tracking-tight uppercase text-[#121212] dark:text-[#F4F4F2] mb-7">
             <span className="block">GADI KISHORE</span>

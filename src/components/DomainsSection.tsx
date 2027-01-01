@@ -104,9 +104,6 @@ export function DomainsSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end pb-8 mb-8 border-b border-white/10 gap-6">
           <div>
-            <span className="inline-block font-mono text-[11px] tracking-wider uppercase px-2.5 py-1 rounded border border-white/20 text-white/80 mb-3">
-              TECHNICAL SKILLS
-            </span>
             <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl tracking-tight uppercase text-white">
               SKILLS SYSTEM
             </h2>
