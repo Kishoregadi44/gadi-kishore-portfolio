@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { Group, Shape, Vector2 } from "three";
-import { rounded } from "./parts";
+import { CanvasTexture, Group, LinearFilter, Shape, Vector2 } from "three";
+import { display, rounded } from "./parts";
 
 export type Expression = "neutral" | "happy" | "wink" | "surprised" | "sleepy" | "loading" | "ready";
 export interface DisplayProps {
@@ -52,12 +52,22 @@ function Eye({ expression, playful, reduced, gaze, side }: DisplayProps & { side
     <group name={side < 0 ? "LeftEye" : "RightEye"} position-x={side * 128}
       scale={surprised ? [1.2, 1.32, 1] : 1}>
       {closed ? (
-        <mesh>
-          <shapeGeometry args={[closed]} />
-          <meshBasicMaterial color={ink} />
-        </mesh>
+        <>
+          <mesh position-z={-0.3} scale={[1.09, 1.12, 1]}>
+            <shapeGeometry args={[closed]} />
+            <meshBasicMaterial color={ink} transparent opacity={0.14} depthWrite={false} />
+          </mesh>
+          <mesh>
+            <shapeGeometry args={[closed]} />
+            <meshBasicMaterial color={ink} />
+          </mesh>
+        </>
       ) : (
         <>
+          <mesh position-z={-0.3} scale={[1.1, 1.12, 1]}>
+            <shapeGeometry args={[eye]} />
+            <meshBasicMaterial color={ink} transparent opacity={0.16} depthWrite={false} />
+          </mesh>
           <mesh>
             <shapeGeometry args={[eye]} />
             <meshBasicMaterial color={ink} />
@@ -126,6 +136,88 @@ function Loading({ reduced }: { reduced: boolean }) {
   );
 }
 
+function formatClock(date: Date) {
+  const hh = String(date.getHours()).padStart(2, "0");
+  const mm = String(date.getMinutes()).padStart(2, "0");
+  return `${hh}:${mm}`;
+}
+
+function StatusBar() {
+  const invalidate = useThree(state => state.invalidate);
+  const [timeText, setTimeText] = useState(() => formatClock(new Date()));
+
+  useEffect(() => {
+    const tick = () => {
+      const next = formatClock(new Date());
+      setTimeText(prev => {
+        if (prev !== next) invalidate();
+        return next;
+      });
+    };
+    const interval = window.setInterval(tick, 15000);
+    return () => window.clearInterval(interval);
+  }, [invalidate]);
+
+  const texture = useMemo(() => {
+    if (typeof document === "undefined") return null;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 96;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Warm OLED ink matching the eyes
+    ctx.fillStyle = "rgba(255, 241, 213, 0.78)";
+    ctx.font = "600 44px 'JetBrains Mono', ui-monospace, monospace";
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillText(timeText, 38, 48);
+
+    // Minimal battery icon on top-right
+    const bx = 918;
+    const by = 29;
+    const bw = 60;
+    const bh = 38;
+    ctx.strokeStyle = "rgba(255, 241, 213, 0.78)";
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 7);
+    ctx.stroke();
+
+    // Battery terminal nub
+    ctx.fillStyle = "rgba(255, 241, 213, 0.78)";
+    ctx.beginPath();
+    ctx.roundRect(bx + bw + 3, by + 11, 7, 16, 2);
+    ctx.fill();
+
+    // Three charge bars inside battery
+    for (let i = 0; i < 3; i++) {
+      ctx.fillRect(bx + 9 + i * 15, by + 9, 11, bh - 18);
+    }
+
+    const tex = new CanvasTexture(canvas);
+    tex.minFilter = LinearFilter;
+    tex.magFilter = LinearFilter;
+    tex.needsUpdate = true;
+    return tex;
+  }, [timeText]);
+
+  useEffect(() => {
+    return () => {
+      texture?.dispose();
+    };
+  }, [texture]);
+
+  if (!texture) return null;
+  return (
+    <mesh name="ScreenStatusBar" position={[0, display.height / 2 - 52, 0.5]}>
+      <planeGeometry args={[display.width - 78, 56]} />
+      <meshBasicMaterial map={texture} transparent depthWrite={false} />
+    </mesh>
+  );
+}
+
 export function Display(props: DisplayProps) {
   const { expression, playful, reduced } = props;
   const invalidate = useThree(state => state.invalidate);
@@ -165,8 +257,9 @@ export function Display(props: DisplayProps) {
   const status = expression === "loading" || expression === "ready";
   return (
     <group position-z={17}>
+      <StatusBar />
       {status ? (
-        <group name="ScreenStatus">
+        <group name="ScreenStatus" position-y={-12}>
           {expression === "loading" ? <Loading reduced={reduced} /> : (
             <mesh>
               <shapeGeometry args={[ready]} />
@@ -175,7 +268,7 @@ export function Display(props: DisplayProps) {
           )}
         </group>
       ) : (
-        <group ref={eyes} name="DigitalEyes">
+        <group ref={eyes} name="DigitalEyes" position-y={-14}>
           <Eye {...props} side={-1} />
           <Eye {...props} side={1} />
         </group>

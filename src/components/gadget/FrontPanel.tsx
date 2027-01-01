@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import { Color, InstancedMesh, Matrix4, Shape, Vector2 } from "three";
-import { black, cream, rounded } from "./parts";
+import { cream, getPlasticGrainTexture, getSerialBadgeTexture, rounded } from "./parts";
 
 const panelWidth = 790;
 const panelHeight = 466;
@@ -80,42 +80,70 @@ function SpeakerGrille() {
 }
 
 export function FrontPanel() {
+  const grain = useMemo(() => getPlasticGrainTexture(), []);
+  const serial = useMemo(() => getSerialBadgeTexture(), []);
   return (
     <group name="FrontPanel" position={[0, -245, 0]}>
       <mesh position-z={-5.5}>
         <shapeGeometry args={[rim, 24]} />
-        <meshStandardMaterial color="#998770" />
+        <meshStandardMaterial color="#998770" roughness={0.62} />
       </mesh>
       <mesh position-z={-3}>
         <extrudeGeometry args={[plates, bevel]} />
-        <meshStandardMaterial color={cream} roughness={0.6} />
+        <meshStandardMaterial
+          color={cream}
+          roughness={grain ? 1 : 0.58}
+          roughnessMap={grain ?? undefined}
+          metalness={0.03}
+        />
       </mesh>
       <SpeakerGrille />
-      {screws.map(([x, y]) => (
-        <group key={x} position={[x, y, 0.4]}>
+      {screws.map(([x, y], i) => (
+        <group key={`${x}-${y}`} position={[x, y, 0.4]}>
+          {/* Chamfered machined bezel ring */}
           <mesh rotation-x={Math.PI / 2} scale={[17, 2, 17]}>
             <latheGeometry args={[lip, 40]} />
-            <meshStandardMaterial color="#baa992" />
+            <meshStandardMaterial color="#b4a38c" metalness={0.6} roughness={0.34} />
           </mesh>
-          <mesh>
+          {/* Anodized dark metal screw head */}
+          <mesh position-z={0.2}>
             <circleGeometry args={[11, 40]} />
-            <meshStandardMaterial color={black} />
+            <meshStandardMaterial color="#242426" metalness={0.85} roughness={0.28} />
+          </mesh>
+          {/* Subtle inner hex/slotted groove */}
+          <mesh position-z={0.45} rotation-z={i * 0.9 + 0.45}>
+            <planeGeometry args={[14, 2.2]} />
+            <meshBasicMaterial color="#09090a" />
+          </mesh>
+          <mesh position-z={0.5} rotation-z={i * 0.9 + 0.45 + Math.PI / 2}>
+            <planeGeometry args={[14, 2.2]} />
+            <meshBasicMaterial color="#09090a" />
           </mesh>
         </group>
       ))}
       <group name="Badge" position={[-20, -186, 0.4]}>
         <mesh position-y={-12}>
           <shapeGeometry args={[badgeSocket]} />
-          <meshStandardMaterial color="#c6b49c" />
+          <meshStandardMaterial color="#c6b49c" roughness={0.65} />
         </mesh>
         <mesh position-y={-12} position-z={0.4} scale={[0.96, 0.93, 1]}>
           <shapeGeometry args={[badgeSocket]} />
-          <meshStandardMaterial color={cream} />
+          <meshStandardMaterial
+            color={cream}
+            roughness={grain ? 1 : 0.56}
+            roughnessMap={grain ?? undefined}
+          />
         </mesh>
         <mesh position-z={2}>
           <extrudeGeometry args={[badge, bevel]} />
-          <meshStandardMaterial color={cream} />
+          <meshStandardMaterial color={cream} roughness={0.52} />
         </mesh>
+        {serial && (
+          <mesh position={[0, -1, 5.1]}>
+            <planeGeometry args={[116, 29]} />
+            <meshBasicMaterial map={serial} transparent depthWrite={false} />
+          </mesh>
+        )}
       </group>
     </group>
   );
