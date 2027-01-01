@@ -25,7 +25,7 @@ export function HeroSection() {
           </h1>
 
           <p className="text-lg sm:text-xl text-[#333333] dark:text-[#B3B3B3] leading-relaxed max-w-xl mb-9 font-normal">
-            I am a B.Tech Artificial Intelligence and Data Science undergraduate building Python backend APIs, multi-step LLM agent pipelines, and tested automation workflows. My projects focus on AI agents, intelligent automation, computer vision, predictive analytics, and reliable software systems.
+            Student builder turning raw ideas into tested Python software—LLM agents, automated job pipelines, computer-vision APIs, and Formula 1 analytics, built for real use instead of hype.
           </p>
 
           {/* Action Buttons */}
