@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const resumePath = "/resume/Gadi_Kishore_Resume.pdf";
+export const resumePath = "/resume/Gadi_Kishore_Resume.pdf";
 
 interface ResumeDownloadProps {
   className?: string;

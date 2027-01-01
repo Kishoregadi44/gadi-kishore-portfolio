@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
-import { Globe } from "./magicui/globe";
-import { ArrowDown, ArrowUpRight, Compass, Sparkles } from "lucide-react";
+import { HeroGadget } from "./gadget/HeroGadget";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 
 export function HeroSection() {
   return (
@@ -68,37 +68,14 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Right Column (5 cols on lg) - MAGICUI GLOBE on front page right most part */}
+        {/* Right Column (5 cols on lg) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, x: 30 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-5 flex flex-col items-center"
         >
-          <div className="w-full relative rounded-2xl border-2 border-[#121212] dark:border-white/20 bg-white/70 dark:bg-[#151515]/90 backdrop-blur-sm p-5 shadow-[8px_8px_0px_#121212] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.08)] transition-transform hover:-translate-y-1 hover:shadow-[12px_12px_0px_#121212] dark:hover:shadow-[12px_12px_0px_rgba(255,255,255,0.12)]">
-            {/* Header Telemetry bar */}
-            <div className="flex items-center justify-between border-b border-black/10 dark:border-white/10 pb-3 mb-2 font-mono text-xs">
-              <div className="flex items-center gap-2 text-[#121212] dark:text-[#F4F4F2]">
-                <Compass className="w-3.5 h-3.5 text-[#E10600] animate-spin" style={{ animationDuration: '10s' }} />
-                <span className="font-semibold tracking-wider uppercase">GLOBAL NODE // VISAKHAPATNAM</span>
-              </div>
-              <span className="text-[10px] text-black/50 dark:text-white/50 tracking-widest hidden sm:inline">
-                17.68° N, 83.21° E
-              </span>
-            </div>
-
-            {/* The 3D Interactive WebGL Globe */}
-            <div className="relative py-2 flex items-center justify-center overflow-hidden">
-              <Globe className="w-full max-w-[380px]" />
-              
-              {/* Subtle visual telemetry overlay badges */}
-              <div className="absolute top-2 left-2 pointer-events-none">
-                <span className="font-mono text-[10px] bg-white/90 dark:bg-black/80 border border-black/10 dark:border-white/15 px-2 py-0.5 rounded text-black/70 dark:text-white/80 uppercase">
-                  ACTIVE HUB: INDIA
-                </span>
-              </div>
-            </div>
-          </div>
+          <HeroGadget />
         </motion.div>
       </div>
     </section>
