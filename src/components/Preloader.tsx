@@ -1,7 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { NumberTicker } from "./magicui/number-ticker";
-import { HyperText } from "./magicui/hyper-text";
+import { useEffect } from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -9,113 +7,51 @@ interface PreloaderProps {
 }
 
 export function Preloader({ onComplete }: PreloaderProps) {
-  const [progressComplete, setProgressComplete] = useState(false);
-  const [phaseText, setPhaseText] = useState("INITIALIZING KERNEL");
+  const prefersReducedMotion = useReducedMotion();
 
-  const handleTickerComplete = () => {
-    setProgressComplete(true);
-    setPhaseText("SYSTEM READY — ENTERING");
-    setTimeout(() => {
+  useEffect(() => {
+    const delay = prefersReducedMotion ? 250 : 1550;
+    const timer = window.setTimeout(() => {
       onComplete();
-    }, 450);
-  };
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [onComplete, prefersReducedMotion]);
 
   return (
     <motion.div
-      initial={{ opacity: 1 }}
+      initial={{ y: 0 }}
       exit={{
         y: "-100%",
-        transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+        transition: {
+          duration: prefersReducedMotion ? 0.15 : 0.85,
+          ease: [0.76, 0, 0.24, 1],
+        },
       }}
-      className="fixed inset-0 z-100 flex flex-col justify-between bg-[#0F0F0F] text-[#F4F4F2] p-8 md:p-14 select-none"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-[#121212] overflow-hidden select-none px-4 sm:px-8"
+      aria-label="Loading portfolio"
+      role="status"
     >
-      {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-5">
-        <div className="flex items-center gap-3">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#E10600] animate-pulse" />
-          <span className="font-mono text-xs tracking-widest text-white/60 uppercase">
-            PORTFOLIO OS // 2026.1
-          </span>
-        </div>
-        <div className="hidden sm:flex items-center gap-2 font-mono text-xs text-white/40">
-          <span>LAT 17.68° N</span>
-          <span>•</span>
-          <span>LON 83.21° E</span>
-        </div>
-      </div>
-
-      {/* Center Showcase */}
-      <div className="my-auto max-w-4xl mx-auto w-full text-center py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-3 inline-block"
+      {/* Overflow-hidden mask for the upward wordmark reveal */}
+      <div className="w-full max-w-[1440px] overflow-hidden flex items-center justify-center">
+        <motion.span
+          initial={
+            prefersReducedMotion ? { y: 0, opacity: 1 } : { y: "105%", opacity: 0.2 }
+          }
+          animate={{ y: "0%", opacity: 1 }}
+          transition={{
+            duration: prefersReducedMotion ? 0.15 : 0.95,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+          className="block font-display uppercase text-center leading-[0.86] tracking-[-0.015em] text-[#FF5A1F] bg-clip-text text-transparent"
+          style={{
+            fontSize: "clamp(4.25rem, 23vw, 22rem)",
+            backgroundImage:
+              "linear-gradient(to bottom, #FF5A1F 0%, rgba(255, 90, 31, 0.78) 56%, rgba(255, 90, 31, 0.08) 100%)",
+          }}
         >
-          <span className="font-mono text-xs md:text-sm tracking-[0.25em] text-[#E10600] uppercase font-semibold">
-            ENGINEERING & INTELLIGENT SYSTEMS
-          </span>
-        </motion.div>
-
-        {/* HyperText for the Name */}
-        <div className="my-4">
-          <HyperText
-            className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-white uppercase font-display"
-            duration={1000}
-            animateOnHover={false}
-          >
-            GADI KISHORE
-          </HyperText>
-        </div>
-
-        <p className="font-mono text-xs md:text-sm text-white/50 tracking-wider uppercase max-w-xl mx-auto mb-10">
-          Aspiring AI Engineer • Python • AI Agents & Automation
-        </p>
-
-        {/* Number Ticker & Progress Bar */}
-        <div className="max-w-md mx-auto">
-          <div className="flex items-baseline justify-between mb-3 font-mono">
-            <span className="text-xs text-white/60 tracking-wider">
-              {phaseText}
-            </span>
-            <div className="text-3xl sm:text-4xl font-mono font-bold text-white flex items-baseline">
-              <NumberTicker
-                value={100}
-                duration={2200}
-                onComplete={handleTickerComplete}
-              />
-              <span className="text-sm text-[#E10600] ml-1">%</span>
-            </div>
-          </div>
-
-          {/* Progress track */}
-          <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-            <motion.div
-              className="h-full bg-linear-to-r from-[#E10600] via-[#ff4b4b] to-[#ffffff]"
-              initial={{ width: "0%" }}
-              animate={{ width: "100%" }}
-              transition={{ duration: 2.2, ease: [0.25, 1, 0.5, 1] }}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Bar */}
-      <div className="flex items-center justify-between border-t border-white/10 pt-5 font-mono text-xs text-white/50">
-        <div className="flex items-center gap-4">
-          <span>VIIT • BATCH 2024–2028</span>
-          <span className="hidden sm:inline">•</span>
-          <span className="hidden sm:inline">AI ENGINEERING PORTFOLIO</span>
-        </div>
-        <div>
-          {progressComplete ? (
-            <span className="text-[#E10600] font-semibold tracking-wider animate-pulse">
-              LAUNCHING...
-            </span>
-          ) : (
-            <span className="tracking-widest">LOADING MODULES...</span>
-          )}
-        </div>
+          PORTFOLIO
+        </motion.span>
       </div>
     </motion.div>
   );
