@@ -3,8 +3,9 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { CanvasTexture, Group, LinearFilter, Shape, Vector2 } from "three";
 import { display, rounded } from "./parts";
 
-export type Expression = "neutral" | "happy" | "wink" | "surprised" | "sleepy" | "loading" | "ready";
+export type Expression = "empty" | "tired" | "neutral" | "happy" | "wink" | "surprised" | "sleepy" | "loading" | "ready";
 export interface DisplayProps {
+  percent: number;
   expression: Expression;
   playful: boolean;
   reduced: boolean;
@@ -30,6 +31,7 @@ function stroke(x: number, y: number, u: number, v: number, thickness: number) {
     new Vector2(a, b).rotateAround(origin, angle).add(start)));
 }
 
+const crosses = [stroke(-48, -48, 48, 48, 26), stroke(-48, 48, 48, -48, 26)];
 const smiles = [stroke(-69, -28, -22, 29, 30), stroke(-21, 29, 21, 29, 30), stroke(22, 29, 69, -28, 30)];
 const wink = [stroke(-62, 34, 54, 0, 25), stroke(-62, -34, 54, 0, 25)];
 const sleepy = [stroke(-68, 0, -39, -17, 20), stroke(-38, -17, 38, -17, 20), stroke(39, -17, 68, 0, 20)];
@@ -37,7 +39,7 @@ const sleepy = [stroke(-68, 0, -39, -17, 20), stroke(-38, -17, 38, -17, 20), str
 function Eye({ expression, playful, reduced, gaze, side }: DisplayProps & { side: number }) {
   const iris = useRef<Group>(null);
   const surprised = expression === "surprised";
-  const closed = expression === "happy" ? smiles : expression === "sleepy" ? sleepy :
+  const closed = expression === "empty" ? crosses : expression === "happy" ? smiles : expression === "sleepy" ? sleepy :
     expression === "wink" && side === -1 ? wink : null;
 
   useFrame(() => {
@@ -50,7 +52,7 @@ function Eye({ expression, playful, reduced, gaze, side }: DisplayProps & { side
 
   return (
     <group name={side < 0 ? "LeftEye" : "RightEye"} position-x={side * 128}
-      scale={surprised ? [1.2, 1.32, 1] : 1}>
+      scale={surprised ? [1.2, 1.32, 1] : expression === "tired" ? [1, 0.56, 1] : 1}>
       {closed ? (
         <>
           <mesh position-z={-0.3} scale={[1.09, 1.12, 1]}>
@@ -97,7 +99,7 @@ function Eye({ expression, playful, reduced, gaze, side }: DisplayProps & { side
 const segments: Record<string, [number, number, number, number]> = {
   a: [0, 40, 52, 40], b: [52, 40, 52, 0], c: [52, 0, 52, -40],
   d: [0, -40, 52, -40], e: [0, -40, 0, 0], f: [0, 0, 0, 40],
-  g: [0, 0, 52, 0], r: [22, 0, 52, -40], l: [0, 40, 26, 0],
+  g: [0, 0, 52, 0], h: [26, 0, 52, 0], r: [22, 0, 52, -40], l: [0, 40, 26, 0],
   m: [26, 0, 52, 40], y: [26, 0, 26, -40],
 };
 
@@ -109,6 +111,24 @@ function lettering(letters: string[], baseline: number) {
       return stroke(x + offset, y + baseline, u + offset, v + baseline, 14);
     });
   });
+}
+
+const chargeFace = rounded(294, 86, 15);
+const chargeText = lettering(["adef", "bcefg", "abcefg", "abefgr", "acdefh", "adefg"], 0);
+
+function ChargePrompt() {
+  return (
+    <group name="ChargePrompt" position-y={-83}>
+      <mesh>
+        <shapeGeometry args={[chargeFace]} />
+        <meshBasicMaterial color="#ff742e" />
+      </mesh>
+      <mesh scale={0.52} position-z={0.3}>
+        <shapeGeometry args={[chargeText]} />
+        <meshBasicMaterial color="#121212" />
+      </mesh>
+    </group>
+  );
 }
 
 const ready = [
@@ -142,7 +162,7 @@ function formatClock(date: Date) {
   return `${hh}:${mm}`;
 }
 
-function StatusBar() {
+function StatusBar({ percent }: { percent: number }) {
   const invalidate = useThree(state => state.invalidate);
   const [timeText, setTimeText] = useState(() => formatClock(new Date()));
 
@@ -175,33 +195,29 @@ function StatusBar() {
     ctx.fillText(timeText, 38, 48);
 
     // Minimal battery icon on top-right
-    const bx = 918;
+    const color = percent <= 20 ? "#ff752e" : "#fff1d5";
+    ctx.fillStyle = color;
+    ctx.textAlign = "right";
+    ctx.fillText(percent + "%", 875, 48);
+    const bx = 892;
     const by = 29;
-    const bw = 60;
+    const bw = 82;
     const bh = 38;
-    ctx.strokeStyle = "rgba(255, 241, 213, 0.78)";
+    ctx.strokeStyle = color;
     ctx.lineWidth = 4.5;
     ctx.beginPath();
     ctx.roundRect(bx, by, bw, bh, 7);
     ctx.stroke();
 
-    // Battery terminal nub
-    ctx.fillStyle = "rgba(255, 241, 213, 0.78)";
-    ctx.beginPath();
-    ctx.roundRect(bx + bw + 3, by + 11, 7, 16, 2);
-    ctx.fill();
-
-    // Three charge bars inside battery
-    for (let i = 0; i < 3; i++) {
-      ctx.fillRect(bx + 9 + i * 15, by + 9, 11, bh - 18);
-    }
+    ctx.fillRect(bx + bw + 3, by + 11, 7, 16);
+    ctx.fillRect(bx + 7, by + 7, (bw - 14) * percent / 100, bh - 14);
 
     const tex = new CanvasTexture(canvas);
     tex.minFilter = LinearFilter;
     tex.magFilter = LinearFilter;
     tex.needsUpdate = true;
     return tex;
-  }, [timeText]);
+  }, [timeText, percent]);
 
   useEffect(() => {
     return () => {
@@ -257,7 +273,8 @@ export function Display(props: DisplayProps) {
   const status = expression === "loading" || expression === "ready";
   return (
     <group position-z={17}>
-      <StatusBar />
+      <StatusBar percent={props.percent} />
+      {expression === "empty" && <ChargePrompt />}
       {status ? (
         <group name="ScreenStatus" position-y={-12}>
           {expression === "loading" ? <Loading reduced={reduced} /> : (
@@ -268,7 +285,7 @@ export function Display(props: DisplayProps) {
           )}
         </group>
       ) : (
-        <group ref={eyes} name="DigitalEyes" position-y={-14}>
+        <group ref={eyes} name="DigitalEyes" position-y={expression === "empty" ? 44 : -14}>
           <Eye {...props} side={-1} />
           <Eye {...props} side={1} />
         </group>
